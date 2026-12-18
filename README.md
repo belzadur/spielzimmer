@@ -10,3 +10,5 @@ Ruhiges Gedächtnisspiel (Memory) für ältere Menschen und Menschen mit Demenz.
 - Punkte, Einstellungen und Fotos bleiben nur auf dem jeweiligen Gerät
 
 Spielen: https://belzadur.github.io/spielzimmer/
+
+Stimme „Thorsten“: aufgenommen mit Piper TTS, Stimmmodell thorsten (high) von Thorsten Müller, Lizenz CC0 (https://github.com/thorstenMueller/Thorsten-Voice).
