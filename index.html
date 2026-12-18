@@ -93,10 +93,11 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 #win .stars svg{width:clamp(60px,10vw,110px);height:auto;animation:spin 3s ease-in-out infinite alternate}
 @keyframes grow{from{transform:scale(.2);opacity:0}}
 @keyframes spin{to{transform:rotate(18deg) scale(1.1)}}
-#flyer{position:absolute;width:min(220px,26vmin);left:-30%;top:30%;animation:fly 4.5s ease-in-out forwards}
-@keyframes fly{0%{left:-30%;top:55%}35%{top:12%}60%{top:40%}100%{left:110%;top:15%}}
-#flyer .perch{display:none}
-#flyer .wing{animation:flap .2s ease-in-out infinite alternate;transform-origin:52px 40px}
+#flyer{position:absolute;width:min(240px,26vmin);left:-30%;top:40%;animation:fly 9s ease-in-out forwards}
+@keyframes fly{0%{left:-30%;top:60%}30%{left:20%;top:20%}60%{left:55%;top:35%}100%{left:calc(97% - min(240px,26vmin));top:52%}}
+#flyer .perch{animation:perchIn 9s forwards}
+@keyframes perchIn{0%,88%{opacity:0}100%{opacity:1}}
+#flyer .wing{animation:flap .6s ease-in-out 14 alternate;transform-origin:52px 40px}
 .conf{position:absolute;top:-40px;width:22px;height:22px;border-radius:50%;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 /* Dialoge */
@@ -454,7 +455,7 @@ function roundWon(){
   const w=$('win');w.querySelectorAll('.conf').forEach(x=>x.remove());
   const cols=['#ffd23f','#2ecc71','#ff7eb6','#5ab4ff','#ff8a00'];
   for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%5];c.style.animationDuration=(3+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*1.5)+'s';w.appendChild(c)}
-  const f=$('flyer');f.style.animation='none';void f.offsetWidth;f.style.animation='';
+  const f=$('flyer');f.innerHTML=WELLI;f.style.animation='none';void f.offsetWidth;f.style.animation='';
   w.querySelectorAll('h1,.plus,.stars,.up').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
   w.classList.add('on');chime();const lb=['lob1','lob2','lob3','lob4'][Math.floor(Math.random()*4)];setTimeout(()=>say({lob1:'Geschafft! Prima!',lob2:'Toll gemacht!',lob3:'Sehr gut!',lob4:'Wunderbar!'}[lb],false,lb),300);
 }
