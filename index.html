@@ -132,7 +132,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
   <div class="games">
     <button class="game" id="goMemory"><div class="mini" id="miniCards"></div>Memory</button>
   </div>
-  <div class="row"><button class="soft" id="fsBtn">Vollbild</button></div>
+  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
 </section>
 
 <!-- Memory: Auswahl der Themen -->
@@ -201,6 +201,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="row"><button class="big" id="setClose">Fertig</button></div>
   </div>
 </div>
+<section id="bye" class="screen" style="align-items:center;justify-content:center;gap:4vh;text-align:center;padding:24px"><div class="welliBye"></div><h1>Bis bald!</h1><button class="big" id="again">Wieder spielen</button></section>
 <div id="toast"></div>
 
 <script>
@@ -336,6 +337,9 @@ $('goMemory').addEventListener('click',()=>{renderThemes();show('themes');goFull
 $('toHome').addEventListener('click',()=>show('home'));
 hold($('gHome'),()=>{stopTimers();renderThemes();show('themes')});
 $('fsBtn').addEventListener('click',()=>goFull(true));
+document.querySelector('.welliBye').innerHTML=WELLI.replace('<svg','<svg style="width:min(30vh,40vw);height:auto"');
+hold($('quitBtn'),()=>{stopTimers();try{speechSynthesis.cancel();audio.pause()}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{lock?.release()}catch(e){}show('bye');say('Bis bald!',false,'bisbald');try{window.close()}catch(e){}});
+$('again').addEventListener('click',()=>show('home'));
 function goFull(msg){const d=document.documentElement;if(document.fullscreenElement)return;try{const p=d.requestFullscreen?.({navigationUI:'hide'});p?.catch?.(()=>msg&&toast('Vollbild ist hier nicht möglich.'))}catch(e){msg&&toast('Vollbild ist hier nicht möglich.')}}
 
 /* Bildschirm bleibt an */
@@ -350,7 +354,7 @@ let voices=[];
 function pickVoice(){try{voices=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang)).sort((a,b)=>natural(b)-natural(a));if($('settings').classList.contains('on'))renderVoices()}catch(e){}}
 const natural=v=>/natural|online|neural|premium|enhanced/i.test(v.name)?1:0;
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-const REC=new Set(["acht", "achtzehn", "amsel", "ananas", "apfel", "auto", "banane", "birne", "blaumeise", "brille", "buch", "drei", "dreizehn", "eins", "elf", "ente", "erdbeere", "eule", "flamingo", "fuenf", "fuenfzehn", "gluehbirne", "haus", "huhn", "hut", "karotte", "kirschen", "lob1", "lob2", "lob3", "lob4", "neun", "neunzehn", "orange", "papagei", "pflaume", "pinguin", "regenschirm", "rotkehlchen", "schluessel", "schuh", "sechs", "sechzehn", "sieben", "siebzehn", "storch", "tasse", "taube", "telefon", "uhr", "vier", "vierzehn", "wassermelone", "weintraube", "wellensittich", "zehn", "zitrone", "zwanzig", "zwei", "zwoelf"]);
+const REC=new Set(["bisbald", "acht", "achtzehn", "amsel", "ananas", "apfel", "auto", "banane", "birne", "blaumeise", "brille", "buch", "drei", "dreizehn", "eins", "elf", "ente", "erdbeere", "eule", "flamingo", "fuenf", "fuenfzehn", "gluehbirne", "haus", "huhn", "hut", "karotte", "kirschen", "lob1", "lob2", "lob3", "lob4", "neun", "neunzehn", "orange", "papagei", "pflaume", "pinguin", "regenschirm", "rotkehlchen", "schluessel", "schuh", "sechs", "sechzehn", "sieben", "siebzehn", "storch", "tasse", "taube", "telefon", "uhr", "vier", "vierzehn", "wassermelone", "weintraube", "wellensittich", "zehn", "zitrone", "zwanzig", "zwei", "zwoelf"]);
 const slug=w=>String(w).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'');
 const audio=new Audio();
 function curVoice(){return voices.find(v=>v.name===st.voice)||voices[0]||null}
