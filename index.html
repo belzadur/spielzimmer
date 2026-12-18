@@ -180,7 +180,8 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
 <div class="panel" id="settings">
   <div class="wrap">
     <h2>Einstellungen</h2>
-    <div class="set"><label>Schwierigkeit</label><div class="seg" data-k="diff"></div><small>Leicht: gleiche Bilder liegen mehrfach und sind sehr verschieden. Schwer: nur Paare, ähnlichere Bilder.</small></div>
+    <div class="set"><label>Schwierigkeit</label><div class="seg" data-k="diff"></div><small>Leicht: die Motive sind sehr verschieden (z. B. Erdbeere und Banane). Schwer: auch ähnlichere Motive kommen vor.</small></div>
+    <div class="set"><label>Wie oft liegt dasselbe Bild?</label><div class="seg" data-k="copies"></div><small>2: jedes Motiv nur als Paar, alle Paare verschieden. 4 oder 6: dasselbe Motiv liegt mehrfach, jede zweite passende Karte zählt. Das macht große Spielfelder leichter.</small></div>
     <div class="set"><label>Größtes Spielfeld</label><div class="seg" data-k="maxTiles"></div><small>So viele Karten liegen höchstens auf dem Tisch.</small></div>
     <div class="set"><label>Geschaffte Runden bis zum nächsten Spielfeld</label><div class="seg" data-k="upAfter"></div></div>
     <div class="set"><label>Hilfe nach</label><div class="seg" data-k="helpSec"></div><small>Findet der Spieler so lange kein Paar, leuchten zwei passende Karten sanft auf.</small></div>
@@ -289,7 +290,7 @@ const THEMES={
 const KEY='spielzimmer.v1',PKEY='spielzimmer.fotos.v1';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const DEF={voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,level:0,wins:0,struggle:0,theme:'fruit',scores:{}};
+const DEF={copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,level:0,wins:0,struggle:0,theme:'fruit',scores:{}};
 let st=Object.assign({},DEF,load(KEY,{}));
 let photos=load(PKEY,[]);
 const persist=()=>save(KEY,st);
@@ -386,7 +387,8 @@ function itemsFor(theme){
 function deal(n){
   const all=itemsFor(st.theme);
   // Gruppengröße je Schwierigkeit: wie oft dasselbe Bild liegt
-  const g=st.diff==='leicht'?(n<=6?2:n<=16?4:6):st.diff==='mittel'?(n<=12?2:4):2;
+  // Wie oft dasselbe Bild liegt: Einstellung „Gleiche Bilder“ (Standard: nur Paare, also alle Motive verschieden)
+  const g=st.copies;
   let k=Math.min(all.length,Math.max(1,Math.ceil(n/g)),n/2);
   const pool=st.diff==='schwer'?shuffle(all.slice()):(st.theme==='photos'?shuffle(all.slice()):all.slice(0,Math.max(k,Math.min(all.length,k+2))).sort(()=>Math.random()-.5));
   const pick=pool.slice(0,k);
@@ -492,6 +494,7 @@ document.querySelectorAll('[data-hold]').forEach(g=>{
   g.addEventListener('contextmenu',e=>e.preventDefault());
 });
 const OPTS={
+  copies:[[2,'2 (nur Paare)'],[4,'4'],[6,'6']],
   diff:[['leicht','Leicht'],['mittel','Mittel'],['schwer','Schwer']],
   maxTiles:SIZES.map(n=>[n,String(n)]),
   upAfter:[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],
