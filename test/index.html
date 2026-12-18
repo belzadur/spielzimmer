@@ -133,6 +133,8 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
 #bgArea{flex:1;display:grid;place-items:center;padding:10px;min-height:0}
 #bgSvg{touch-action:none;display:block}
 #bgSvg .sel{animation:selp 1.4s ease-in-out infinite}
+#bgSvg .tgt{animation:tgtp 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tgtp{50%{transform:scale(1.25)}}
 @keyframes selp{50%{stroke-width:5px}}
 #bgEnd{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(5,12,30,.88);text-align:center}
 #bgEnd.on{display:grid}
@@ -773,7 +775,7 @@ function drawDame(){
   const movable=new Set(legal.map(x=>x.from));
   for(let i=0;i<64;i++){const r=i>>3,c=i&7;if(!((r+c)%2))continue;
     const g=el('g',{'data-i':i},v);
-    el('rect',{x:c*sq,y:r*sq,width:sq,height:sq,fill:G.sel===i?'#2ecc71':'#1d3a78'},g);
+    el('rect',{x:c*sq,y:r*sq,width:sq,height:sq,fill:G.sel===i?'#4f7fe0':'#1d3a78'},g);
     if(G.last&&(G.last.from===i||G.last.to===i))el('rect',{x:c*sq+4,y:r*sq+4,width:sq-8,height:sq-8,fill:'none',stroke:'#7dffb0','stroke-width':6,'stroke-dasharray':'14 8'},g);
     const p=s.b[i];if(p){
       stone(g,c*sq+50,r*sq+50,38,colOf(p),isK(p));
@@ -781,7 +783,7 @@ function drawDame(){
       else if(st.dHints&&!isAI(s.turn)&&movable.has(i)&&G.sel==null)el('circle',{cx:c*sq+50,cy:r*sq+50,r:45,fill:'none',stroke:'#7dffb0','stroke-width':5},g);
     }
     const t=targets.find(x=>x.to===i);
-    if(t)el('circle',{cx:c*sq+50,cy:r*sq+50,r:24,fill:t.cap!=null?'#ff8a00':'#2ecc71',stroke:'#fff','stroke-width':5},g);
+    if(t)el('circle',{cx:c*sq+50,cy:r*sq+50,r:13,fill:'#ffffff',class:'tgt'},g);
   }
 }
 
@@ -839,10 +841,10 @@ function drawMuehle(){
   MP.forEach(([x,y],i)=>{const g=el('g',{'data-i':i},v);
     el('circle',{cx:x,cy:y,r:52,fill:'transparent'},g);
     if(G.last&&(G.last.from===i||G.last.to===i))el('circle',{cx:x,cy:y,r:44,fill:'none',stroke:'#7dffb0','stroke-width':6,'stroke-dasharray':'12 7'},g);
-    if(G.sel===i)el('circle',{cx:x,cy:y,r:50,fill:'#2ecc71'},g);
+    if(G.sel===i)el('circle',{cx:x,cy:y,r:50,fill:'#4f7fe0'},g);
     if(s.b[i]){stone(g,x,y,34,s.b[i]);if(G.sel===i)el('circle',{cx:x,cy:y,r:44,fill:'none',stroke:'#fff','stroke-width':10,class:'sel'},g);
       if(rem.includes(i))el('path',{d:`M${x-18} ${y-18} L${x+18} ${y+18} M${x+18} ${y-18} L${x-18} ${y+18}`,stroke:'#111','stroke-width':8,'stroke-linecap':'round'},g)}
-    else{el('circle',{cx:x,cy:y,r:12,fill:'#ffffff'},g);if(targets.includes(i))el('circle',{cx:x,cy:y,r:22,fill:'#2ecc71',stroke:'#fff','stroke-width':5},g)}
+    else{el('circle',{cx:x,cy:y,r:12,fill:'#ffffff'},g);if(targets.includes(i))el('circle',{cx:x,cy:y,r:15,fill:'#ffffff',class:'tgt'},g)}
   });
   // Vorratsanzeige
 }
