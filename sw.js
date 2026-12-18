@@ -1,6 +1,6 @@
 // Offline-Betrieb: Dateien beim ersten Besuch speichern, danach vom Gerät laden
 // und im Hintergrund auf neue Versionen prüfen.
-const CACHE = 'spielzimmer-v1';
+const CACHE = 'spielzimmer-v2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

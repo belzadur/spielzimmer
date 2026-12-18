@@ -180,6 +180,9 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="set"><label>Hilfe nach</label><div class="seg" data-k="helpSec"></div><small>Findet der Spieler so lange kein Paar, leuchten zwei passende Karten sanft auf.</small></div>
     <div class="set"><label>Automatisch anpassen</label><div class="seg" data-k="adapt"></div><small>Tut sich der Spieler zwei Runden hintereinander sehr schwer, wird das Spielfeld unbemerkt eine Stufe kleiner.</small></div>
     <div class="set"><label>Zeit zum Anschauen falscher Karten</label><div class="seg" data-k="showSec"></div></div>
+    <div class="set"><label>Stimme</label><div class="seg" id="voiceList"></div><small>Das sind die deutschen Stimmen, die auf diesem Gerät installiert sind. Stimmen mit ★ klingen natürlicher. Antippen spielt eine Probe ab.</small></div>
+    <div class="set"><label>Stimmlage</label><div class="seg" data-k="pitch"></div></div>
+    <div class="set"><label>Sprechtempo</label><div class="seg" data-k="rate"></div></div>
     <div class="set"><label>Klänge</label><div class="seg" data-k="chime"></div><small>Leiser Glockenton bei jedem Paar. Wort und Sprache schaltest du im Spiel mit den Knöpfen oben.</small></div>
     <div class="set"><label>Eigene Fotos</label>
       <input type="file" id="photoIn" accept="image/*" multiple hidden>
@@ -264,7 +267,7 @@ const THEMES={
 const KEY='spielzimmer.v1',PKEY='spielzimmer.fotos.v1';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const DEF={diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,level:0,wins:0,struggle:0,theme:'fruit',scores:{}};
+const DEF={voice:'',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,level:0,wins:0,struggle:0,theme:'fruit',scores:{}};
 let st=Object.assign({},DEF,load(KEY,{}));
 let photos=load(PKEY,[]);
 const persist=()=>save(KEY,st);
@@ -314,10 +317,19 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- Klang und Sprache ---------- */
 let ac=null;
 function chime(){if(!st.chime)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[523.25,659.25,783.99].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;const t=ac.currentTime+i*.12;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1)})}catch(e){}}
-let voice=null;
-function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^de/i.test(x.lang)&&/female|anna|petra|katja|hedda|google/i.test(x.name))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
+let voices=[];
+function pickVoice(){try{voices=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang)).sort((a,b)=>natural(b)-natural(a));if($('settings').classList.contains('on'))renderVoices()}catch(e){}}
+const natural=v=>/natural|online|neural|premium|enhanced/i.test(v.name)?1:0;
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t){if(!st.speak||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function curVoice(){return voices.find(v=>v.name===st.voice)||voices[0]||null}
+function say(t,force){if((!st.speak&&!force)||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=curVoice();if(v)u.voice=v;u.pitch=st.pitch;u.rate=st.rate;speechSynthesis.speak(u)}catch(e){}}
+function renderVoices(){
+  const box=$('voiceList');if(!box)return;
+  if(!voices.length){box.innerHTML='<small>Auf diesem Gerät ist keine deutsche Stimme installiert.</small>';return}
+  const cur=curVoice();
+  box.innerHTML=voices.map((v,i)=>`<button data-v="${i}" class="${cur&&v.name===cur.name?'sel':''}"></button>`).join('');
+  box.querySelectorAll('button').forEach(b=>{const v=voices[+b.dataset.v];b.textContent=v.name.replace(/^(Microsoft|Google)\s*/,'').replace(/\s*-\s*German.*$/i,'').replace(/\s*\(Germany\)/i,'')+(natural(v)?' ★':'')});
+}
 const spoken=w=>{const n=parseInt(w,10);return isNaN(n)?w:(NUMWORD[n-1]||w)};
 
 function syncToggles(){$('gWord').classList.toggle('off',!st.words);$('gSpeak').classList.toggle('off',!st.speak);$('board').classList.toggle('noword',!st.words)}
@@ -445,14 +457,18 @@ const OPTS={
   helpSec:[[0,'Nie'],[10,'10 Sek.'],[20,'20 Sek.'],[30,'30 Sek.'],[45,'45 Sek.'],[60,'1 Min.'],[120,'2 Min.']],
   adapt:[[true,'An'],[false,'Aus']],
   showSec:[[1,'1 Sek.'],[2,'2 Sek.'],[3,'3 Sek.'],[5,'5 Sek.']],
-  chime:[[true,'An'],[false,'Aus']]
+  chime:[[true,'An'],[false,'Aus']],
+  pitch:[[.7,'Sehr tief'],[.85,'Tief'],[1,'Normal'],[1.15,'Hell']],
+  rate:[[.7,'Langsam'],[.85,'Ruhig'],[1,'Normal']]
 };
 function renderSettings(){
-  document.querySelectorAll('#settings .seg').forEach(s=>{const k=s.dataset.k;s.innerHTML=OPTS[k].map(([v,l],i)=>`<button data-i="${i}" class="${st[k]===v?'sel':''}">${l}</button>`).join('')});
+  renderVoices();
+  document.querySelectorAll('#settings .seg[data-k]').forEach(s=>{const k=s.dataset.k;s.innerHTML=OPTS[k].map(([v,l],i)=>`<button data-i="${i}" class="${st[k]===v?'sel':''}">${l}</button>`).join('')});
   $('photoList').innerHTML='';
   photos.forEach((p,i)=>{const d=document.createElement('div');d.className='ph';d.innerHTML='<img alt=""><input placeholder="Wort, z. B. Mama"><button>Entfernen</button>';d.querySelector('img').src=p.src;const inp=d.querySelector('input');inp.value=p.name||'';inp.addEventListener('change',()=>{p.name=inp.value.trim();save(PKEY,photos)});d.querySelector('button').addEventListener('click',()=>{photos.splice(i,1);save(PKEY,photos);renderSettings()});$('photoList').appendChild(d)});
 }
-$('settings').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentElement.dataset.k;st[k]=OPTS[k][+b.dataset.i][0];if(k==='maxTiles')tilesNow();persist();renderSettings()});
+$('settings').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
+  if(b.dataset.v!==undefined){st.voice=voices[+b.dataset.v].name;persist();renderVoices();say('Erdbeere. Prima, geschafft!',true);return}const k=b.parentElement.dataset.k;st[k]=OPTS[k][+b.dataset.i][0];if(k==='maxTiles')tilesNow();persist();renderSettings();if(k==='pitch'||k==='rate')say('Erdbeere. Prima, geschafft!',true)});
 function openSettings(){renderSettings();$('settings').classList.add('on')}
 $('setClose').addEventListener('click',()=>{$('settings').classList.remove('on');if($('themes').classList.contains('on'))renderThemes()});
 $('resetLevel').addEventListener('click',()=>{st.level=0;st.wins=0;st.struggle=0;persist();toast('Es geht wieder mit 4 Karten los.')});
