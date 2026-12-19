@@ -206,7 +206,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
 <!-- Einstellungen (nur durch 2 Sekunden Drücken erreichbar) -->
 <div class="panel" id="settings">
   <div class="wrap">
-    <h2>Einstellungen</h2>
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Einstellungen</h2><button class="soft" id="setHome">Zur Startseite</button></div>
     <h2 class="grp">Allgemein</h2>
     <p class="grpSub">Gilt für alle Spiele.</p>
     <div class="set"><label>Spieler</label><div id="playerEdit" class="photos"></div><small>Namen ändern oder entfernen. Neue Namen fügst du auf der Startseite unter „Es spielt:“ hinzu.</small></div>
@@ -242,7 +242,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="set"><label>Mögliche Züge anzeigen</label><div class="seg" data-k="dHints"></div></div>
     <h2 class="grp">Mühle</h2>
     <div class="set"><label>Springen mit drei Steinen</label><div class="seg" data-k="mJump"></div><small>An: Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen (übliche Regel).</small></div>
-    <div class="row"><button class="big" id="setClose">Fertig</button></div>
+    <div class="row"><button class="big" id="setClose">Fertig</button><button class="soft" id="setHome2">Zur Startseite</button></div>
   </div>
 </div>
 <section id="bye" class="screen" style="align-items:center;justify-content:center;gap:4vh;text-align:center;padding:24px"><div class="welliBye"></div><h1>Bis bald!</h1><button class="big" id="again">Wieder spielen</button></section>
@@ -597,6 +597,7 @@ function renderSettings(){
 $('settings').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
   if(b.dataset.v!==undefined){st.voice=b.dataset.v==='rec'?'__thorsten':voices[+b.dataset.v].name;persist();renderVoices();say('Erdbeere',true);setTimeout(()=>say('Geschafft! Prima!',true,'lob1'),1300);return}const k=b.parentElement.dataset.k;st[k]=OPTS[k][+b.dataset.i][0];if(k==='maxTiles')tilesNow();persist();renderSettings();if(k==='pitch'||k==='rate')say('Erdbeere',true)});
 function openSettings(){renderSettings();renderPlayerEdit();$('settings').classList.add('on')}
+['setHome','setHome2'].forEach(id=>$(id).addEventListener('click',()=>{$('settings').classList.remove('on');show('home');renderWho()}));
 $('setClose').addEventListener('click',()=>{$('settings').classList.remove('on');if($('themes').classList.contains('on'))renderThemes()});
 $('resetLevel').addEventListener('click',()=>{P().level=0;P().wins=0;P().struggle=0;persist();toast(P().name+' fängt wieder mit 4 Karten an.')});
 $('resetScores').addEventListener('click',()=>{st.players.forEach(p=>{p.scores={};p.dame={w:0,l:0};p.muehle={w:0,l:0}});persist();toast('Bestenliste ist leer.')});
