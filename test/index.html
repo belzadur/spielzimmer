@@ -111,6 +111,8 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .set{background:var(--bg2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .set label{font-weight:700}
 .set small{font-size:16px;opacity:.75}
+.panel h2.grp{margin:18px 0 -8px;padding-top:14px;border-top:3px solid var(--acc,#ffd23f);color:var(--acc,#ffd23f)}
+.grpSub{margin:0;font-size:17px;opacity:.75}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{background:#0b1630;border:3px solid #3a5a96;border-radius:14px;padding:10px 16px;min-height:52px;font-weight:700}
 .seg button.sel{background:var(--acc);color:#111;border-color:var(--acc)}
@@ -205,6 +207,15 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
 <div class="panel" id="settings">
   <div class="wrap">
     <h2>Einstellungen</h2>
+    <h2 class="grp">Allgemein</h2>
+    <p class="grpSub">Gilt für alle Spiele.</p>
+    <div class="set"><label>Spieler</label><div id="playerEdit" class="photos"></div><small>Namen ändern oder entfernen. Neue Namen fügst du auf der Startseite unter „Es spielt:“ hinzu.</small></div>
+    <div class="set"><label>Stimme</label><div class="seg" id="voiceList"></div><small>Thorsten ist eine aufgenommene, natürlich klingende Männerstimme und klingt auf jedem Gerät gleich. Die übrigen sind die deutschen Stimmen dieses Geräts; mit ★ klingen sie natürlicher. Für eigene Fotos spricht immer eine Gerätestimme. Antippen spielt eine Probe ab.</small></div>
+    <div class="set"><label>Stimmlage (nur Gerätestimmen)</label><div class="seg" data-k="pitch"></div></div>
+    <div class="set"><label>Sprechtempo</label><div class="seg" data-k="rate"></div></div>
+    <div class="set"><label>Klänge</label><div class="seg" data-k="chime"></div><small>Leiser Glockenton bei jedem Paar und bei jedem Sieg. Wort und Sprache schaltest du im Spiel mit den Knöpfen oben.</small></div>
+    <div class="set"><label>Bestenliste</label><div class="row" style="justify-content:flex-start"><button class="soft" id="resetScores">Bestenliste leeren</button></div></div>
+    <h2 class="grp">Memory</h2>
     <div class="set"><label>Schwierigkeit</label><div class="seg" data-k="diff"></div><small>Leicht: die Motive sind sehr verschieden (z. B. Erdbeere und Banane). Schwer: auch ähnlichere Motive kommen vor.</small></div>
     <div class="set"><label>Wie oft liegt dasselbe Bild?</label><div class="seg" data-k="copies"></div><small>2: jedes Motiv nur als Paar, alle Paare verschieden. 4 oder 6: dasselbe Motiv liegt mehrfach, jede zweite passende Karte zählt. Das macht große Spielfelder leichter.</small></div>
     <div class="set"><label>Größtes Spielfeld</label><div class="seg" data-k="maxTiles"></div><small>So viele Karten liegen höchstens auf dem Tisch.</small></div>
@@ -212,28 +223,25 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="set"><label>Hilfe nach</label><div class="seg" data-k="helpSec"></div><small>Findet der Spieler so lange kein Paar, leuchten zwei passende Karten sanft auf.</small></div>
     <div class="set"><label>Automatisch anpassen</label><div class="seg" data-k="adapt"></div><small>Tut sich der Spieler zwei Runden hintereinander sehr schwer, wird das Spielfeld unbemerkt eine Stufe kleiner.</small></div>
     <div class="set"><label>Zeit zum Anschauen falscher Karten</label><div class="seg" data-k="showSec"></div></div>
-    <div class="set"><label>Stimme</label><div class="seg" id="voiceList"></div><small>Thorsten ist eine aufgenommene, natürlich klingende Männerstimme und klingt auf jedem Gerät gleich. Die übrigen sind die deutschen Stimmen dieses Geräts; mit ★ klingen sie natürlicher. Für eigene Fotos spricht immer eine Gerätestimme. Antippen spielt eine Probe ab.</small></div>
-    <div class="set"><label>Stimmlage (nur Gerätestimmen)</label><div class="seg" data-k="pitch"></div></div>
-    <div class="set"><label>Sprechtempo</label><div class="seg" data-k="rate"></div></div>
-    <div class="set"><label>Klänge</label><div class="seg" data-k="chime"></div><small>Leiser Glockenton bei jedem Paar. Wort und Sprache schaltest du im Spiel mit den Knöpfen oben.</small></div>
     <div class="set"><label>Eigene Fotos</label>
       <input type="file" id="photoIn" accept="image/*" multiple hidden>
       <div class="row" style="justify-content:flex-start"><button class="soft" id="photoAdd">Fotos hinzufügen</button></div>
       <small>Die Fotos bleiben nur auf diesem Gerät. Unter jedes Foto kannst du ein Wort schreiben, das im Spiel erscheint.</small>
       <div class="photos" id="photoList"></div>
     </div>
-    <div class="set"><label>Spieler</label><div id="playerEdit" class="photos"></div><small>Namen ändern oder entfernen. Neue Namen fügst du auf der Startseite unter „Es spielt:“ hinzu.</small></div>
-    <h2 style="margin-top:10px">Dame und Mühle</h2>
+    <div class="set"><label>Neu anfangen</label><div class="row" style="justify-content:flex-start"><button class="soft" id="resetLevel">Memory des aktuellen Spielers wieder mit 4 Karten</button></div></div>
+    <h2 class="grp">Dame und Mühle</h2>
+    <p class="grpSub">Gilt für beide Brettspiele.</p>
     <div class="set"><label>Stärke des Tablets</label><div class="seg" data-k="aiLevel"></div><small>Sanft: das Tablet zieht meist zufällig und lässt sich leicht schlagen.</small></div>
     <div class="set"><label>Doppeltes Tippen abfangen (Zitterschutz)</label><div class="seg" data-k="tapGuard"></div><small>Weitere Berührungen kurz nach einem Tipp werden ignoriert. Tippen auf ein falsches Feld hebt die Auswahl nie auf.</small></div>
-    <div class="set"><label>Dame: Schlagpflicht</label><div class="seg" data-k="dSchlag"></div><small>An: Wer schlagen kann, muss schlagen (übliche Regel).</small></div>
-    <div class="set"><label>Dame: einfache Steine schlagen auch rückwärts</label><div class="seg" data-k="dBack"></div></div>
-    <div class="set"><label>Dame: Dame zieht beliebig weit</label><div class="seg" data-k="dLong"></div><small>Aus: Die Dame zieht wie ein Stein nur ein Feld, aber auch rückwärts.</small></div>
-    <div class="set"><label>Dame: mögliche Züge anzeigen</label><div class="seg" data-k="dHints"></div></div>
-    <div class="set"><label>Mühle: Springen mit drei Steinen</label><div class="seg" data-k="mJump"></div><small>An: Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen (übliche Regel).</small></div>
-    <div class="set"><label>Zurücksetzen</label>
-      <div class="row" style="justify-content:flex-start"><button class="soft" id="resetLevel">Memory des aktuellen Spielers wieder mit 4 Karten</button><button class="soft" id="resetScores">Bestenliste leeren</button></div>
-    </div>
+    <div class="set"><label>Letzten Zug zeigen</label><div class="seg" data-k="lastSec"></div><small>Der zuletzt gezogene Stein bekommt einen grün gestrichelten Rahmen. Danach verschwindet er, damit niemand an der Stelle hängen bleibt.</small></div>
+    <h2 class="grp">Dame</h2>
+    <div class="set"><label>Schlagpflicht</label><div class="seg" data-k="dSchlag"></div><small>An: Wer schlagen kann, muss schlagen (übliche Regel).</small></div>
+    <div class="set"><label>Einfache Steine schlagen auch rückwärts</label><div class="seg" data-k="dBack"></div></div>
+    <div class="set"><label>Dame zieht beliebig weit</label><div class="seg" data-k="dLong"></div><small>Aus: Die Dame zieht wie ein Stein nur ein Feld, aber auch rückwärts.</small></div>
+    <div class="set"><label>Mögliche Züge anzeigen</label><div class="seg" data-k="dHints"></div></div>
+    <h2 class="grp">Mühle</h2>
+    <div class="set"><label>Springen mit drei Steinen</label><div class="seg" data-k="mJump"></div><small>An: Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen (übliche Regel).</small></div>
     <div class="row"><button class="big" id="setClose">Fertig</button></div>
   </div>
 </div>
@@ -354,7 +362,7 @@ const TEST=location.pathname.includes('/test/');const BASE=TEST?'../':'';
 const KEY=TEST?'spielzimmer.test.v1':'spielzimmer.v1',PKEY=TEST?'spielzimmer.test.fotos.v1':'spielzimmer.fotos.v1';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const DEF={aiLevel:'sanft',tapGuard:600,dSchlag:true,dBack:false,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
+const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:false,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
 let st=Object.assign({},DEF,load(KEY,{}));
 let photos=load(PKEY,[]);
 const newPlayer=name=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,level:0,wins:0,struggle:0,scores:{},dame:{w:0,l:0},muehle:{w:0,l:0}});
@@ -569,7 +577,7 @@ const OPTS={
   copies:[[2,'2 (nur Paare)'],[4,'4'],[6,'6']],
   aiLevel:[['sanft','Sanft'],['normal','Normal'],['stark','Stark']],
   tapGuard:[[0,'Aus'],[400,'Kurz'],[600,'Mittel'],[1000,'Lang']],
-  dSchlag:[[true,'An'],[false,'Aus']],dBack:[[true,'Ja'],[false,'Nein']],dLong:[[true,'An'],[false,'Aus']],dHints:[[true,'An'],[false,'Aus']],mJump:[[true,'An'],[false,'Aus']],
+  dSchlag:[[true,'An'],[false,'Aus']],dBack:[[true,'Ja'],[false,'Nein']],dLong:[[true,'An'],[false,'Aus']],dHints:[[true,'An'],[false,'Aus']],mJump:[[true,'An'],[false,'Aus']],lastSec:[[2,'2 Sek.'],[4,'4 Sek.'],[8,'8 Sek.'],[0,'Bleibt stehen']],
   diff:[['leicht','Leicht'],['mittel','Mittel'],['schwer','Schwer']],
   maxTiles:SIZES.map(n=>[n,String(n)]),
   upAfter:[[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],
@@ -694,7 +702,9 @@ function stone(g,x,y,r,c,king,cls){
   el('circle',{cx:x,cy:y,r:r*.62,fill:'none',stroke:COL[c].rim,'stroke-width':r*.07,opacity:.6},g);
   if(king){const k=el('path',{d:`M${x-r*.5} ${y+r*.25} L${x-r*.55} ${y-r*.35} L${x-r*.25} ${y-r*.05} L${x} ${y-r*.45} L${x+r*.25} ${y-r*.05} L${x+r*.55} ${y-r*.35} L${x+r*.5} ${y+r*.25}Z`,fill:COL[c].rim,stroke:'none'},g)}
 }
-function draw(){if(!G)return;G.kind==='dame'?drawDame():drawMuehle()}
+function draw(){if(!G)return;
+  if(G.last&&G.last!==G._lt){G._lt=G.last;clearTimeout(G._lto);const L=G.last;if(st.lastSec>0)G._lto=setTimeout(()=>{if(G&&G.last===L){G.last=null;draw()}},st.lastSec*1000)}
+  G.kind==='dame'?drawDame():drawMuehle()}
 $('bgSvg').addEventListener('pointerdown',e=>{
   if(!G||G.over||G.busy||isAI(G.s.turn))return;
   const t=e.target.closest('[data-i]');if(!t)return;
