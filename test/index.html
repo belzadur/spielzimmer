@@ -199,7 +199,8 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
   <div class="wrap">
     <h2>Bestenliste</h2>
     <div id="scoreList"></div>
-    <div class="row"><button class="big" id="scoresClose">Zurück</button></div>
+    <div class="row"><button class="big" id="scoresClose">Zurück</button><button class="ib" id="scoresDel" aria-label="Liste löschen (2 Sekunden drücken)">Liste löschen</button></div>
+    <div class="set" id="scoresAsk" style="display:none;align-items:center;text-align:center"><label>Wirklich alle Einträge löschen? Das lässt sich nicht rückgängig machen.</label><div class="row"><button class="ib" id="scoresYes">Ja, löschen</button><button class="big" id="scoresNo">Nein</button></div></div>
   </div>
 </div>
 
@@ -562,7 +563,7 @@ function renderScores(){
 }
 $('homeScores').addEventListener('click',()=>{renderScores();$('scores').classList.add('on')});
 $('toScores').addEventListener('click',()=>{renderScores();$('scores').classList.add('on')});
-$('scoresClose').addEventListener('click',()=>$('scores').classList.remove('on'));
+$('scoresClose').addEventListener('click',()=>{$('scores').classList.remove('on');$('scoresAsk').style.display='none'});
 
 /* ---------- Einstellungen: nur durch 2 Sekunden Drücken ---------- */
 document.querySelectorAll('[data-hold]').forEach(g=>{
@@ -600,7 +601,11 @@ function openSettings(){renderSettings();renderPlayerEdit();$('settings').classL
 ['setHome','setHome2'].forEach(id=>$(id).addEventListener('click',()=>{$('settings').classList.remove('on');show('home');renderWho()}));
 $('setClose').addEventListener('click',()=>{$('settings').classList.remove('on');if($('themes').classList.contains('on'))renderThemes()});
 $('resetLevel').addEventListener('click',()=>{P().level=0;P().wins=0;P().struggle=0;persist();toast(P().name+' fängt wieder mit 4 Karten an.')});
-$('resetScores').addEventListener('click',()=>{st.players.forEach(p=>{p.scores={};p.dame={w:0,l:0};p.muehle={w:0,l:0}});persist();toast('Bestenliste ist leer.')});
+function clearScores(){st.players.forEach(p=>{p.scores={};p.dame={w:0,l:0};p.muehle={w:0,l:0}});persist();renderScores();toast('Bestenliste ist leer.')}
+$('resetScores').addEventListener('click',clearScores);
+hold($('scoresDel'),()=>{$('scoresAsk').style.display='flex';$('scoresAsk').scrollIntoView({behavior:'smooth',block:'center'})},2000);
+hold($('scoresYes'),()=>{clearScores();$('scoresAsk').style.display='none'});
+$('scoresNo').addEventListener('click',()=>$('scoresAsk').style.display='none');
 $('photoAdd').addEventListener('click',()=>$('photoIn').click());
 $('photoIn').addEventListener('change',async e=>{
   for(const f of e.target.files){
