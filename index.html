@@ -367,7 +367,8 @@ const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:false,dLong
 let st=Object.assign({},DEF,load(KEY,{}));
 let photos=load(PKEY,[]);
 const newPlayer=name=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,level:0,wins:0,struggle:0,scores:{},dame:{w:0,l:0},muehle:{w:0,l:0}});
-if(!Array.isArray(st.players)||!st.players.length){const p=newPlayer('Spieler 1');p.level=st.level||0;p.wins=st.wins||0;p.struggle=st.struggle||0;p.scores=st.scores||{};st.players=[p];st.cur=p.id;delete st.level;delete st.wins;delete st.struggle;delete st.scores}
+if(!Array.isArray(st.players)||!st.players.length){const p=newPlayer('Gast');p.level=st.level||0;p.wins=st.wins||0;p.struggle=st.struggle||0;p.scores=st.scores||{};st.players=[p];st.cur=p.id;delete st.level;delete st.wins;delete st.struggle;delete st.scores}
+st.players.forEach(p=>{if(p.name==='Spieler 1')p.name='Gast'});
 const P=()=>st.players.find(p=>p.id===st.cur)||st.players[0];
 const persist=()=>save(KEY,st);
 
@@ -662,7 +663,7 @@ $('vsTab').addEventListener('click',()=>{$('bgStart').classList.remove('on');new
 $('vsTwo').addEventListener('click',()=>{
   const box=$('secondList');box.innerHTML='';
   const others=st.players.filter(p=>p.id!==st.cur);
-  [...others.map(p=>({id:p.id,name:p.name})),{id:null,name:'Gast'}].forEach(o=>{const b=document.createElement('button');b.className='pbtn';b.textContent=o.name;
+  [...others.map(p=>({id:p.id,name:p.name})),{id:null,name:P().name==='Gast'?'Zweiter Gast':'Gast'}].forEach(o=>{const b=document.createElement('button');b.className='pbtn';b.textContent=o.name;
     b.addEventListener('click',()=>{$('bgStart').classList.remove('on');newGame(bgKind,{ai:false,names:{1:P().name,2:o.name},ids:{1:st.cur,2:o.id}})});box.appendChild(b)});
   $('secondBox').style.display='block';
 });
