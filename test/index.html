@@ -367,14 +367,17 @@ const TEST=location.pathname.includes('/test/');const BASE=TEST?'../':'';
 const KEY=TEST?'spielzimmer.test.v1':'spielzimmer.v1',PKEY=TEST?'spielzimmer.test.fotos.v1':'spielzimmer.fotos.v1';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:false,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
-let st=Object.assign({},DEF,load(KEY,{}));
+const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:true,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
+// Gespeichert werden nur Einstellungen, die vom Standard abweichen; so wirken geänderte Standards auch auf vorhandenen Geräten.
+// Speicherstand v2 (20.12.2026): Standard „Steine schlagen auch rückwärts“ wurde Ja; ältere Stände hatten den alten Standard Nein fest gespeichert.
+const SV=2;const raw=load(KEY,{});if((raw.v||1)<2)delete raw.dBack;
+let st=Object.assign({},DEF,raw);
 let photos=load(PKEY,[]);
 const newPlayer=name=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,level:0,wins:0,struggle:0,scores:{},dame:{w:0,l:0},muehle:{w:0,l:0}});
 if(!Array.isArray(st.players)||!st.players.length){const p=newPlayer('Gast');p.level=st.level||0;p.wins=st.wins||0;p.struggle=st.struggle||0;p.scores=st.scores||{};st.players=[p];st.cur=p.id;delete st.level;delete st.wins;delete st.struggle;delete st.scores}
 st.players.forEach(p=>{if(p.name==='Spieler 1')p.name='Gast'});
 const P=()=>st.players.find(p=>p.id===st.cur)||st.players[0];
-const persist=()=>save(KEY,st);
+const persist=()=>{const o={};for(const k in st){if(!(k in DEF)||JSON.stringify(st[k])!==JSON.stringify(DEF[k]))o[k]=st[k]}o.v=SV;return save(KEY,o)};
 
 const SIZES=[4,6,8,10,12,16,20,24,30,36,42,48];
 const sizes=()=>SIZES.filter(n=>n<=st.maxTiles);
