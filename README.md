@@ -12,3 +12,4 @@ Ruhiges Gedächtnisspiel (Memory) für ältere Menschen und Menschen mit Demenz.
 Spielen: https://belzadur.github.io/spielzimmer/
 
 Stimme „Thorsten“: aufgenommen mit Piper TTS, Stimmmodell thorsten (high) von Thorsten Müller, Lizenz CC0 (https://github.com/thorstenMueller/Thorsten-Voice).
+Schrift „Atkinson Hyperlegible“ vom Braille Institute of America, SIL Open Font License 1.1 (siehe schrift/OFL.txt). Sie liegt im Repo selbst, damit beim Aufruf keine Verbindung zu Google entsteht.
