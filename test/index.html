@@ -107,6 +107,8 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .conf{position:absolute;top:-40px;width:22px;height:22px;border-radius:50%;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
 /* Dialoge */
+#rules{z-index:31}
+.rulesTabs{justify-content:center;margin:6px 0 4px}.rulesTabs button{min-width:120px}
 .panel{position:fixed;inset:0;z-index:30;display:none;background:var(--bg);overflow:auto;padding:24px 20px 60px}
 .panel.on{display:block}
 .panel .wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:22px;min-height:100%;justify-content:safe center}
@@ -179,7 +181,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <button class="game" id="goDame"><div class="miniB" id="miniDame"></div>Dame</button>
     <button class="game" id="goMuehle"><div class="miniB" id="miniMuehle"></div>Mühle</button>
   </div>
-  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="soft" id="homeInfo">Über das Spielzimmer</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
+  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="soft" id="homeRules">Spielanleitungen</button><button class="soft" id="homeInfo">Über das Spielzimmer</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
   <div class="fbWrap"><p class="fbText">Das Spielzimmer wird laufend verbessert.<br>Kritik, Lob, Fehler und Änderungswünsche<br>und Vorschläge für neue Spiele sind ausdrücklich erwünscht.</p><p class="fbText">Für ein neues Spiel einfach Namen und Regeln beschreiben,<br>gern mit Foto vom Spielbrett oder der Anleitung.</p><button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">E-Mail an belzadur@gmail.com</button><small class="fbHint">Zum Öffnen kurz festhalten</small><small class="ver"></small></div>
 </section>
 
@@ -189,7 +191,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
   <h2>Memory</h2>
   <div class="level" id="levelInfo"></div>
   <div class="tgrid" id="tgrid"></div>
-  <div class="row"><button class="soft" id="toHome">Zurück</button><button class="soft" id="toScores">Bestenliste</button></div>
+  <div class="row"><button class="soft" id="toHome">Zurück</button><button class="soft" id="toRules">So wird gespielt</button><button class="soft" id="toScores">Bestenliste</button></div>
 </section>
 
 <!-- Spielfeld -->
@@ -270,6 +272,14 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <small class="ver" style="text-align:center"></small>
   </div>
 </div>
+<div class="panel" id="rules">
+  <div class="wrap info">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Spielanleitungen</h2><button class="big" id="rulesClose1">Zurück</button></div>
+    <div class="seg rulesTabs" id="rulesTabs"><button data-r="memory">Memory</button><button data-r="dame">Dame</button><button data-r="muehle">Mühle</button></div>
+    <div id="rulesBody"></div>
+    <div class="row"><button class="big" id="rulesClose2">Zurück</button></div>
+  </div>
+</div>
 <div class="panel" id="scores">
   <div class="wrap">
     <h2>Bestenliste</h2>
@@ -340,7 +350,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
       <button class="mode" id="vsTwo"><span class="mIcons"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#ffd23f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#ffd23f"/></svg><b class="vs">und</b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#e3262f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#e3262f"/></svg></span><span class="mTitle">Zu zweit</span></button>
     </div>
     <div id="secondBox" style="display:none;width:100%"><h3>Wer spielt mit?</h3><div class="pgrid" id="secondList"></div></div>
-    <div class="row"><button class="big" id="bgStartClose">Zurück</button></div>
+    <div class="row"><button class="big" id="bgStartClose">Zurück</button><button class="soft" id="bgRules">So wird gespielt</button></div>
   </div>
 </div>
 <section id="bg" class="screen">
@@ -441,7 +451,7 @@ const KEY=TEST?'spielzimmer.test.v1':'spielzimmer.v1',PKEY=TEST?'spielzimmer.tes
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 /* Versionsnummer: bei jeder veröffentlichten Änderung um 1 erhöhen und Datum setzen. */
-const VERSION={nr:39,datum:'21.12.2026'};
+const VERSION={nr:40,datum:'21.12.2026'};
 const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:true,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
 // Gespeichert werden nur Einstellungen, die vom Standard abweichen; so wirken geänderte Standards auch auf vorhandenen Geräten.
 // Speicherstand v2 (20.12.2026): Standard „Steine schlagen auch rückwärts“ wurde Ja; ältere Stände hatten den alten Standard Nein fest gespeichert.
@@ -756,6 +766,31 @@ function openStart(kind){
 }
 $('goDame').addEventListener('click',()=>{goFull(false);openStart('dame')});
 $('goMuehle').addEventListener('click',()=>{goFull(false);openStart('muehle')});
+
+/* ---------- Spielanleitungen (richten sich nach den aktuellen Einstellungen) ---------- */
+function rulesHTML(kind){
+  const box=(t,h)=>`<div class="set"><label>${t}</label>${h}</div>`;
+  const ul=a=>'<ul>'+a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>';
+  if(kind==='memory')return box('Worum geht es?','<p>Alle Karten liegen verdeckt. Unter ihnen verstecken sich immer zwei gleiche Bilder. Ziel ist es, alle Paare zu finden.</p>')+
+    box('So geht es',ul(['Tippe eine Karte an. Sie dreht sich um.','Tippe eine zweite Karte an.','<b>Gleiche Bilder:</b> Das Paar bleibt offen. Prima!','<b>Verschiedene Bilder:</b> Die Karten drehen sich nach kurzer Zeit wieder um. Merk dir, wo welches Bild liegt.','Sind alle Paare gefunden, ist die Runde geschafft.']))+
+    box('Gut zu wissen',ul(['Es gibt keine Fehler und keinen Zeitdruck.','Findest du eine Weile kein Paar, leuchtet ein Paar als Hilfe auf.','Läuft es gut, kommen langsam mehr Karten dazu. Fällt es schwer, werden es wieder weniger.','Oben kannst du die Wörter unter den Bildern und die Sprache an- oder ausschalten.']));
+  if(kind==='dame')return box('Worum geht es?','<p>Zwei Spieler ziehen abwechselnd: Gelb gegen Rot. Gelb fängt an und spielt von unten nach oben. Ziel ist es, alle Steine des anderen zu schlagen oder ihn so einzusperren, dass er nicht mehr ziehen kann.</p>')+
+    box('Ziehen',ul(['Gespielt wird nur auf den dunklen Feldern.','Ein Stein zieht ein Feld schräg nach vorn auf ein freies Feld.','Tippe erst deinen Stein an, dann das Feld, auf das er soll.',st.dHints?'Steine, die ziehen können, sind grün umrandet.':'']))+
+    box('Schlagen',ul(['Steht ein Stein des anderen schräg vor dir und ist das Feld dahinter frei, springst du über ihn. Der übersprungene Stein ist geschlagen und kommt vom Brett.',st.dBack?'Einfache Steine dürfen auch rückwärts schlagen.':'Einfache Steine schlagen nur nach vorn.','Kannst du danach noch einmal schlagen, springst du mit demselben Stein weiter.',st.dSchlag?'<b>Schlagpflicht:</b> Wer schlagen kann, muss schlagen.':'Schlagen ist erlaubt, aber keine Pflicht.']))+
+    box('Die Dame',ul(['Erreicht ein Stein die letzte Reihe auf der anderen Seite, wird er zur Dame. Sie trägt eine Krone.',st.dLong?'Die Dame zieht schräg vorwärts und rückwärts, so weit die Felder frei sind.':'Die Dame zieht ein Feld schräg, vorwärts und rückwärts.','Die Dame darf vorwärts und rückwärts schlagen.']))+
+    box('Gewonnen',`<p>Wer keinen Stein mehr hat oder nicht mehr ziehen kann, hat verloren.</p><p>Diese Regeln lassen sich in den Einstellungen unter „Dame“ ändern. Die Anleitung passt sich dann an.</p>`);
+  return box('Worum geht es?','<p>Zwei Spieler setzen und ziehen abwechselnd: Gelb gegen Rot. Gelb fängt an. Jeder hat 9 Steine. Ziel ist es, „Mühlen“ zu bilden: drei eigene Steine in einer Reihe auf einer Linie.</p>')+
+    box('1. Setzen',ul(['Tippe einen freien Punkt an. Dort wird ein Stein gesetzt.','Abwechselnd werden alle 9 Steine gesetzt.']))+
+    box('2. Ziehen',ul(['Sind alle Steine gesetzt, wird gezogen.','Tippe deinen Stein an, dann einen freien Nachbarpunkt entlang einer Linie.',st.mJump?'<b>Springen:</b> Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen.':'']))+
+    box('Mühle!',ul(['Hast du drei Steine in einer Reihe, ist das eine Mühle. Dann darfst du einen Stein des anderen wegnehmen.','Steine, die selbst in einer Mühle stehen, sind geschützt. Nur wenn alle in Mühlen stehen, darf man auch einen von ihnen nehmen.','Eine Mühle öffnen und wieder schließen gibt wieder eine Mühle.']))+
+    box('Gewonnen',`<p>Wer nur noch zwei Steine hat oder nicht mehr ziehen kann, hat verloren.</p><p>Das Springen lässt sich in den Einstellungen unter „Mühle“ ein- oder ausschalten.</p>`);
+}
+function openRules(kind){document.querySelectorAll('#rulesTabs button').forEach(b=>b.classList.toggle('sel',b.dataset.r===kind));$('rulesBody').innerHTML=rulesHTML(kind);$('rules').scrollTop=0;$('rules').classList.add('on')}
+['rulesClose1','rulesClose2'].forEach(id=>$(id).addEventListener('click',()=>$('rules').classList.remove('on')));
+$('toRules').addEventListener('click',()=>openRules('memory'));
+$('homeRules').addEventListener('click',()=>openRules('memory'));
+document.querySelectorAll('#rulesTabs button').forEach(b=>b.addEventListener('click',()=>openRules(b.dataset.r)));
+$('bgRules').addEventListener('click',()=>openRules(bgKind));
 $('bgStartClose').addEventListener('click',()=>$('bgStart').classList.remove('on'));
 $('vsTab').addEventListener('click',()=>{$('bgStart').classList.remove('on');newGame(bgKind,{ai:true,names:{1:P().name,2:'Computer'},ids:{1:st.cur,2:null}})});
 $('vsTwo').addEventListener('click',()=>{
