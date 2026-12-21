@@ -111,7 +111,9 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .set{background:var(--bg2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .set label{font-weight:700}
 .set small{font-size:16px;opacity:.75}
-.fbHome{background:transparent;border:2px solid transparent;border-radius:12px;padding:8px 14px;font-size:15px;opacity:.6;color:inherit;background-image:linear-gradient(90deg,rgba(255,210,63,.9) var(--p,0%),transparent 0)}
+.fbWrap{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px;opacity:.7}
+.fbText{margin:0;font-size:15px;text-align:center;max-width:620px;padding:0 12px}
+.fbHome{background:transparent;border:2px solid #3a5a96;border-radius:12px;padding:8px 14px;font-size:15px;color:inherit;background-image:linear-gradient(90deg,rgba(255,210,63,.9) var(--p,0%),transparent 0)}
 .panel h2.grp{margin:18px 0 -8px;padding-top:14px;border-top:3px solid var(--acc,#ffd23f);color:var(--acc,#ffd23f)}
 .grpSub{margin:0;font-size:17px;opacity:.75}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -165,7 +167,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <button class="game" id="goMuehle"><div class="miniB" id="miniMuehle"></div>Mühle</button>
   </div>
   <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
-  <button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">Rückmeldung an: belzadur@gmail.com</button>
+  <div class="fbWrap"><p class="fbText">Das Spielzimmer wird laufend verbessert. Kritik, Lob, Fehler und Änderungswünsche sind ausdrücklich erwünscht.</p><button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">E-Mail an belzadur@gmail.com (kurz festhalten)</button></div>
 </section>
 
 <!-- Memory: Auswahl der Themen -->
@@ -221,7 +223,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="set"><label>Sprechtempo</label><div class="seg" data-k="rate"></div></div>
     <div class="set"><label>Klänge</label><div class="seg" data-k="chime"></div><small>Leiser Glockenton bei jedem Paar und bei jedem Sieg. Wort und Sprache schaltest du im Spiel mit den Knöpfen oben.</small></div>
     <div class="set"><label>Bestenliste</label><div class="row" style="justify-content:flex-start"><button class="soft" id="resetScores">Bestenliste leeren</button></div></div>
-    <div class="set"><label>Rückmeldung an den Entwickler</label><div class="row" style="justify-content:flex-start"><a class="soft" id="feedback" href="mailto:belzadur@gmail.com?subject=Spielzimmer%20%E2%80%93%20R%C3%BCckmeldung" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">E-Mail schreiben</a></div><small>Lob, Kritik, Fehler oder Wünsche bitte an belzadur@gmail.com. Am besten mit Gerät und kurzer Beschreibung, was passiert ist.</small></div>
+    <div class="set"><label>Rückmeldung an den Entwickler</label><div class="row" style="justify-content:flex-start"><a class="soft" id="feedback" href="mailto:belzadur@gmail.com?subject=Spielzimmer%20%E2%80%93%20R%C3%BCckmeldung" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">E-Mail schreiben</a></div><small>Das Spielzimmer wird laufend verbessert. Kritik, Lob, Fehler und Änderungswünsche sind ausdrücklich erwünscht, an belzadur@gmail.com. Bei Fehlern hilft eine kurze Beschreibung, was passiert ist und auf welchem Gerät.</small></div>
     <h2 class="grp">Memory</h2>
     <div class="set"><label>Schwierigkeit</label><div class="seg" data-k="diff"></div><small>Leicht: die Motive sind sehr verschieden (z. B. Erdbeere und Banane). Schwer: auch ähnlichere Motive kommen vor.</small></div>
     <div class="set"><label>Wie oft liegt dasselbe Bild?</label><div class="seg" data-k="copies"></div><small>2: jedes Motiv nur als Paar, alle Paare verschieden. 4 oder 6: dasselbe Motiv liegt mehrfach, jede zweite passende Karte zählt. Das macht große Spielfelder leichter.</small></div>
