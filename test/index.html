@@ -112,9 +112,10 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .set{background:var(--bg2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .set label{font-weight:700}
 .set small{font-size:16px;opacity:.75}
-.fbWrap{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:6px;opacity:.7}
-.fbText{margin:0;font-size:15px;text-align:center;max-width:620px;padding:0 12px}
-.fbHome{background:transparent;border:2px solid #3a5a96;border-radius:12px;padding:8px 14px;font-size:15px;color:inherit;background-image:linear-gradient(90deg,rgba(255,210,63,.9) var(--p,0%),transparent 0)}
+.fbWrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px 0 24px;opacity:.75}
+.fbText{margin:0;font-size:16px;line-height:1.5;text-align:center;max-width:680px;padding:0 16px}
+.fbHint{font-size:14px;opacity:.8;margin-top:-4px}
+.fbHome{background:transparent;border:2px solid #3a5a96;border-radius:14px;padding:12px 22px;font-size:16px;margin-top:6px;color:inherit;background-image:linear-gradient(90deg,rgba(255,210,63,.9) var(--p,0%),transparent 0)}
 .panel h2.grp{margin:18px 0 -8px;padding-top:14px;border-top:3px solid var(--acc,#ffd23f);color:var(--acc,#ffd23f)}
 .grpSub{margin:0;font-size:17px;opacity:.75}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
@@ -168,7 +169,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <button class="game" id="goMuehle"><div class="miniB" id="miniMuehle"></div>Mühle</button>
   </div>
   <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
-  <div class="fbWrap"><p class="fbText">Das Spielzimmer wird laufend verbessert. Kritik, Lob, Fehler, Änderungswünsche und Vorschläge für neue Spiele sind ausdrücklich erwünscht. Für ein neues Spiel einfach Namen und Regeln beschreiben, gern mit Foto vom Spielbrett oder der Anleitung.</p><button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">E-Mail an belzadur@gmail.com (kurz festhalten)</button></div>
+  <div class="fbWrap"><p class="fbText">Das Spielzimmer wird laufend verbessert.<br>Kritik, Lob, Fehler und Änderungswünsche<br>und Vorschläge für neue Spiele sind ausdrücklich erwünscht.</p><p class="fbText">Für ein neues Spiel einfach Namen und Regeln beschreiben,<br>gern mit Foto vom Spielbrett oder der Anleitung.</p><button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">E-Mail an belzadur@gmail.com</button><small class="fbHint">Zum Öffnen kurz festhalten</small></div>
 </section>
 
 <!-- Memory: Auswahl der Themen -->
