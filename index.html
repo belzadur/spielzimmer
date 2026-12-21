@@ -32,7 +32,7 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 /* Startseite */
 #home{align-items:center;justify-content:center;gap:4vh;padding:24px;text-align:center;background:radial-gradient(circle at 50% 35%,#1d3a78,var(--bg) 70%)}
 #home .welli{width:min(22vh,40vw);height:auto}
-#home{gap:2.5vh}
+#home{gap:2.5vh;overflow-y:auto;justify-content:safe center}
 .who{background:var(--bg2);border:3px solid #3a5a96;border-radius:18px;padding:10px 24px;font-size:clamp(22px,3vw,30px);min-height:60px}.who b{color:var(--acc)}
 .whoWrap{display:flex;flex-direction:column;align-items:center;gap:4px}.who .pen{width:.9em;height:.9em;vertical-align:-.1em;margin-left:.3em;opacity:.8}.whoHint{font-size:15px;opacity:.7}
 .miniB{width:128px;height:136px;display:grid;place-items:center}.miniB svg{width:128px;height:128px}
@@ -112,6 +112,7 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .set{background:var(--bg2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .set label{font-weight:700}
 .set small{font-size:16px;opacity:.75}
+.info p,.info li{font-size:clamp(17px,2vw,20px);line-height:1.55;margin:0}.info ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}.info .set{gap:12px}.info label{font-size:clamp(20px,2.4vw,24px);color:var(--acc)}
 .fbWrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px 0 24px;opacity:.75}
 .fbText{margin:0;font-size:16px;line-height:1.5;text-align:center;max-width:680px;padding:0 16px}
 .fbHint{font-size:14px;opacity:.8;margin-top:-4px}
@@ -168,7 +169,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <button class="game" id="goDame"><div class="miniB" id="miniDame"></div>Dame</button>
     <button class="game" id="goMuehle"><div class="miniB" id="miniMuehle"></div>Mühle</button>
   </div>
-  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
+  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="soft" id="homeInfo">Über das Spielzimmer</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
   <div class="fbWrap"><p class="fbText">Das Spielzimmer wird laufend verbessert.<br>Kritik, Lob, Fehler und Änderungswünsche<br>und Vorschläge für neue Spiele sind ausdrücklich erwünscht.</p><p class="fbText">Für ein neues Spiel einfach Namen und Regeln beschreiben,<br>gern mit Foto vom Spielbrett oder der Anleitung.</p><button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">E-Mail an belzadur@gmail.com</button><small class="fbHint">Zum Öffnen kurz festhalten</small></div>
 </section>
 
@@ -204,6 +205,49 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
 </div>
 
 <!-- Bestenliste -->
+<div class="panel" id="info">
+  <div class="wrap info">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Über das Spielzimmer</h2><button class="big" id="infoClose1">Zurück</button></div>
+    <div class="set">
+      <label>Ein paar Worte vom Entwickler</label>
+      <p>Das Spielzimmer ist aus der Pflege eines Angehörigen zu Hause entstanden. Ich wollte etwas, das Menschen mit Demenz und allen, die es etwas ruhiger mögen, eine kleine Freude macht: vertraute Spiele, große Bilder, klare Farben und kein Zeitdruck.</p>
+      <p>Hier kann man nichts falsch machen. Jeder Fund wird gelobt, Fehler gibt es nicht, und das Spiel passt sich still an: Fällt es schwer, wird es leichter. Klappt es gut, kommen langsam mehr Karten dazu.</p>
+      <p>Das Spielzimmer ist kostenlos, ohne Werbung und ohne Anmeldung. Es ist mein privates Herzensprojekt, kein Produkt einer Firma. Mein Wunsch ist, dass es hilft: zu Hause, in der Tagespflege und überall, wo jemand ein bisschen Beschäftigung und Freude gebrauchen kann.</p>
+    </div>
+    <div class="set">
+      <label>So geht es</label>
+      <ul>
+        <li><b>Spiel wählen:</b> Memory, Dame oder Mühle antippen.</li>
+        <li><b>Wer spielt:</b> Oben auf „Es spielt“ tippen und einen Namen eintragen. Dann merkt sich das Spielzimmer Level und Ergebnisse für jeden einzeln.</li>
+        <li><b>Gesicherte Knöpfe:</b> Knöpfe wie „Neu starten“ oder „Beenden“ muss man kurz festhalten, bis sie gelb gefüllt sind. So passiert nichts aus Versehen.</li>
+        <li><b>Einstellungen:</b> Das Zahnrad oben rechts 2 Sekunden festhalten. Dort lassen sich Schwierigkeit, Stimme, Spielregeln und eigene Fotos einstellen.</li>
+        <li><b>Eigene Fotos:</b> Mit Bildern von Familie, Haustieren oder dem eigenen Garten wird Memory ganz persönlich.</li>
+        <li><b>Tipp für Tablets:</b> „Vollbild“ antippen, dann stört nichts mehr am Rand. Über das Browser-Menü lässt sich das Spielzimmer auch als Symbol auf den Startbildschirm legen.</li>
+      </ul>
+    </div>
+    <div class="set">
+      <label>Ihre Daten</label>
+      <p>Namen, Spielstände und Fotos bleiben nur auf diesem Gerät. Nichts davon wird verschickt. Gezählt wird nur, wie oft die Seite aufgerufen wird, anonym und ohne Cookies.</p>
+    </div>
+    <div class="set">
+      <label>Was noch kommen könnte</label>
+      <ul>
+        <li><b>Bingo</b> mit großen Zahlen, so wie es viele Tagespflegen spielen</li>
+        <li><b>Puzzle</b> aus eigenen Fotos, mit wenigen großen Teilen</li>
+        <li><b>Sprichwörter ergänzen:</b> „Morgenstund hat …“ und drei Antworten zur Wahl</li>
+        <li><b>Lieder von früher</b> zum Mitsingen, mit großem Text</li>
+        <li><b>Sortieren</b> nach Farben oder Formen, ganz ohne Regeln zum Merken</li>
+      </ul>
+      <p>Welche Spiele dazukommen, entscheiden Sie mit. Jeder Vorschlag hilft mir.</p>
+    </div>
+    <div class="set">
+      <label>Ihre Meinung zählt</label>
+      <p>Ich freue mich über Kritik, Lob, Fehlermeldungen, Änderungswünsche und Ideen für neue Spiele, an <b>belzadur@gmail.com</b>. Für ein neues Spiel einfach Namen und Regeln beschreiben, gern mit Foto vom Spielbrett oder der Anleitung.</p>
+      <p>Viel Freude beim Spielen!</p>
+    </div>
+    <div class="row"><button class="big" id="infoClose2">Zurück</button></div>
+  </div>
+</div>
 <div class="panel" id="scores">
   <div class="wrap">
     <h2>Bestenliste</h2>
@@ -576,6 +620,8 @@ function renderScores(){
   h+='<h3>Dame und Mühle</h3>'+(bg.length?`<table><thead><tr><th>Name</th><th style="text-align:right">Dame gewonnen</th><th style="text-align:right">Mühle gewonnen</th></tr></thead><tbody>${bg.sort((a,b)=>(b.dame.w+b.muehle.w)-(a.dame.w+a.muehle.w)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${p.dame.w}</td><td class="n">${p.muehle.w}</td></tr>`).join('')}</tbody></table>`:'<p>Noch keine Partien.</p>');
   $('scoreList').innerHTML=h;
 }
+$('homeInfo').addEventListener('click',()=>{$('info').scrollTop=0;$('info').classList.add('on')});
+['infoClose1','infoClose2'].forEach(id=>$(id).addEventListener('click',()=>$('info').classList.remove('on')));
 $('homeScores').addEventListener('click',()=>{renderScores();$('scores').classList.add('on')});
 $('toScores').addEventListener('click',()=>{renderScores();$('scores').classList.add('on')});
 $('scoresClose').addEventListener('click',()=>{$('scores').classList.remove('on');$('scoresAsk').style.display='none'});
