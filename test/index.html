@@ -65,6 +65,8 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .ib.off{opacity:.45;border-style:dashed}
 .ib .lb{display:inline}
 @media(max-width:700px){.ib .lb{display:none}}
+/* Schmale Handys: Leiste kompakter, Level über Stern und Punkten, damit nichts übereinanderliegt */
+@media(max-width:520px){.bar{gap:6px;padding:6px 8px}.bar .ib{min-width:48px;height:52px;padding:0 6px}.bar .pts{flex-wrap:wrap;justify-content:center;gap:2px 6px;font-size:20px}.bar .pts .lvl{flex-basis:100%;text-align:center}.bar .pts svg{width:24px;height:24px}.bar #mascot{width:36px;height:36px}.bar .pts .lvl{padding:2px 8px;font-size:16px}}
 #board{flex:1;position:relative;padding:var(--gap)}
 .card{position:absolute;padding:0;background:none;perspective:900px}
 .in{position:absolute;inset:0;transition:transform .45s ease;transform-style:preserve-3d}
@@ -439,7 +441,7 @@ const KEY=TEST?'spielzimmer.test.v1':'spielzimmer.v1',PKEY=TEST?'spielzimmer.tes
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 /* Versionsnummer: bei jeder veröffentlichten Änderung um 1 erhöhen und Datum setzen. */
-const VERSION={nr:38,datum:'21.12.2026'};
+const VERSION={nr:39,datum:'21.12.2026'};
 const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:true,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
 // Gespeichert werden nur Einstellungen, die vom Standard abweichen; so wirken geänderte Standards auch auf vorhandenen Geräten.
 // Speicherstand v2 (20.12.2026): Standard „Steine schlagen auch rückwärts“ wurde Ja; ältere Stände hatten den alten Standard Nein fest gespeichert.
