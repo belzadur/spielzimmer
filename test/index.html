@@ -34,6 +34,7 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 #home .welli{width:min(22vh,40vw);height:auto}
 #home{gap:2.5vh}
 .who{background:var(--bg2);border:3px solid #3a5a96;border-radius:18px;padding:10px 24px;font-size:clamp(22px,3vw,30px);min-height:60px}.who b{color:var(--acc)}
+.whoWrap{display:flex;flex-direction:column;align-items:center;gap:4px}.who .pen{width:.9em;height:.9em;vertical-align:-.1em;margin-left:.3em;opacity:.8}.whoHint{font-size:15px;opacity:.7}
 .miniB{width:128px;height:136px;display:grid;place-items:center}.miniB svg{width:128px;height:128px}
 .game{min-width:min(240px,80vw)}
 .games{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
@@ -160,7 +161,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
   <button class="gear" data-hold="settings" aria-label="Einstellungen (2 Sekunden drücken)"><span class="ring"></span><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   <div class="welliHome"></div>
   <h1>Spielzimmer</h1>
-  <button class="who" id="whoBtn"><span>Es spielt:</span> <b id="whoName"></b></button>
+  <div class="whoWrap"><button class="who" id="whoBtn"><span>Es spielt:</span> <b id="whoName"></b> <svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button><small class="whoHint">Antippen: Namen eintragen oder wechseln</small></div>
   <div class="games">
     <button class="game" id="goMemory"><div class="mini" id="miniCards"></div>Memory</button>
     <button class="game" id="goDame"><div class="miniB" id="miniDame"></div>Dame</button>
@@ -643,6 +644,8 @@ function renderPlayers(){
 $('whoBtn').addEventListener('click',()=>{renderPlayers();$('players').classList.add('on')});
 $('playersClose').addEventListener('click',()=>$('players').classList.remove('on'));
 $('addName').addEventListener('click',()=>{const n=$('newName').value.trim().slice(0,20);if(!n){toast('Bitte zuerst einen Namen eintippen.');return}
+  // „Gast“ ist nur ein Platzhalter: Der erste echte Name ersetzt ihn, Level und Ergebnisse bleiben erhalten.
+  if(P().name==='Gast'){P().name=n;persist();$('newName').value='';renderWho();renderPlayers();toast(`Gast heißt jetzt ${n}. Level und Ergebnisse bleiben erhalten.`);return}
   const p=newPlayer(n);st.players.push(p);st.cur=p.id;persist();$('newName').value='';renderWho();renderPlayers();toast(`${n} ist angelegt und spielt jetzt.`)});
 function renderPlayerEdit(){
   const box=$('playerEdit');box.innerHTML='';
