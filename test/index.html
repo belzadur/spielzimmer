@@ -284,7 +284,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <h2 class="grp">Allgemein</h2>
     <p class="grpSub">Gilt für alle Spiele.</p>
     <div class="set"><label>Spieler</label><div id="playerEdit" class="photos"></div><small>Namen ändern oder entfernen. Neue Namen fügst du auf der Startseite unter „Es spielt:“ hinzu.</small></div>
-    <div class="set"><label>Stimme</label><div class="seg" id="voiceList"></div><small>Thorsten ist eine aufgenommene, natürlich klingende Männerstimme und klingt auf jedem Gerät gleich. Die übrigen sind die besten deutschen Stimmen deines Geräts, je nach Gerät verschieden. Für eigene Fotos spricht immer eine Gerätestimme. Antippen spielt eine Probe ab.</small></div>
+    <div class="set"><label>Stimme</label><div class="seg" id="voiceList"></div><small>Thorsten ist eine aufgenommene, natürlich klingende Männerstimme und klingt auf jedem Gerät gleich. Er spricht die Bildnamen, Zahlen und das Lob. Die übrigen Stimmen kommen vom Gerät selbst. Welche es gibt, hängt vom Gerät und vom Browser ab: Jonas, Ingrid und Leni gibt es zum Beispiel nur im Edge-Browser unter Windows. Auf anderen Geräten stehen hier andere Namen oder weniger Stimmen. Für eigene Fotos spricht immer eine Gerätestimme. Antippen spielt eine Probe ab.</small></div>
     <div class="set"><label>Stimmlage (nur Gerätestimmen)</label><div class="seg" data-k="pitch"></div></div>
     <div class="set"><label>Sprechtempo</label><div class="seg" data-k="rate"></div></div>
     <div class="set"><label>Klänge</label><div class="seg" data-k="chime"></div><small>Leiser Glockenton bei jedem Paar und bei jedem Sieg. Wort und Sprache schaltest du im Spiel mit den Knöpfen oben.</small></div>
@@ -439,7 +439,7 @@ const KEY=TEST?'spielzimmer.test.v1':'spielzimmer.v1',PKEY=TEST?'spielzimmer.tes
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 /* Versionsnummer: bei jeder veröffentlichten Änderung um 1 erhöhen und Datum setzen. */
-const VERSION={nr:37,datum:'21.12.2026'};
+const VERSION={nr:38,datum:'21.12.2026'};
 const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:true,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
 // Gespeichert werden nur Einstellungen, die vom Standard abweichen; so wirken geänderte Standards auch auf vorhandenen Geräten.
 // Speicherstand v2 (20.12.2026): Standard „Steine schlagen auch rückwärts“ wurde Ja; ältere Stände hatten den alten Standard Nein fest gespeichert.
