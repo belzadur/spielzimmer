@@ -47,7 +47,7 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .hint{font-size:16px;opacity:.7}
 /* Themen */
-#themes{padding:24px;align-items:center;gap:3vh;overflow:auto}
+#themes{padding:24px;align-items:center;gap:3vh;overflow:auto;justify-content:safe center}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,40vw),1fr));gap:18px;width:min(1100px,100%)}
 .theme{background:var(--face);color:#111;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:clamp(24px,3vw,32px);box-shadow:0 7px 0 #9fb3d9}
 .theme:active{transform:translateY(4px);box-shadow:0 3px 0 #9fb3d9}
@@ -108,10 +108,17 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 /* Dialoge */
 .panel{position:fixed;inset:0;z-index:30;display:none;background:var(--bg);overflow:auto;padding:24px 20px 60px}
 .panel.on{display:block}
-.panel .wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.panel .wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:22px;min-height:100%;justify-content:safe center}
 .set{background:var(--bg2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .set label{font-weight:700}
 .set small{font-size:16px;opacity:.75}
+#bgStart .bgsWrap{min-height:100%;justify-content:safe center;gap:4vh}
+#bgStart h2{font-size:clamp(36px,5vw,56px);margin:0}
+.modes{display:flex;gap:3vw;justify-content:center;flex-wrap:wrap;width:100%}
+.mode{background:#fff;color:#111;border-radius:28px;padding:28px 36px;min-width:min(340px,80vw);flex:1 1 300px;max-width:440px;display:flex;flex-direction:column;align-items:center;gap:18px;box-shadow:0 8px 0 #9fb3d9}
+.mode:active{transform:translateY(4px);box-shadow:0 4px 0 #9fb3d9}
+.mIcons{display:flex;align-items:center;gap:14px}.mIcons svg{width:clamp(64px,9vw,96px);height:auto}.mIcons .vs{font-size:20px;color:#555}
+.mTitle{font-size:clamp(26px,3.2vw,36px);font-weight:700;line-height:1.2}
 a.mail{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .info p,.info li{font-size:clamp(17px,2vw,20px);line-height:1.55;margin:0}.info ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}.info .set{gap:12px}.info label{font-size:clamp(20px,2.4vw,24px);color:var(--acc)}
 .fbWrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px 0 24px;opacity:.75}
@@ -288,7 +295,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="set"><label>Neu anfangen</label><div class="row" style="justify-content:flex-start"><button class="soft" id="resetLevel">Memory des aktuellen Spielers wieder mit 4 Karten</button></div></div>
     <h2 class="grp">Dame und Mühle</h2>
     <p class="grpSub">Gilt für beide Brettspiele.</p>
-    <div class="set"><label>Stärke des Tablets</label><div class="seg" data-k="aiLevel"></div><small>Sanft: das Tablet zieht meist zufällig und lässt sich leicht schlagen.</small></div>
+    <div class="set"><label>Stärke des Computers</label><div class="seg" data-k="aiLevel"></div><small>Sanft: der Computer zieht meist zufällig und lässt sich leicht schlagen.</small></div>
     <div class="set"><label>Doppeltes Tippen abfangen (Zitterschutz)</label><div class="seg" data-k="tapGuard"></div><small>Weitere Berührungen kurz nach einem Tipp werden ignoriert. Tippen auf ein falsches Feld hebt die Auswahl nie auf.</small></div>
     <div class="set"><label>Letzten Zug zeigen</label><div class="seg" data-k="lastSec"></div><small>Der zuletzt gezogene Stein bekommt einen grün gestrichelten Rahmen. Danach verschwindet er, damit niemand an der Stelle hängen bleibt.</small></div>
     <h2 class="grp">Dame</h2>
@@ -312,11 +319,11 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
   </div>
 </div>
 <div class="panel" id="bgStart">
-  <div class="wrap" style="align-items:center;text-align:center">
+  <div class="wrap bgsWrap" style="align-items:center;text-align:center">
     <h2 id="bgTitle"></h2>
-    <div class="pgrid">
-      <button class="pbtn" id="vsTab">Gegen das Tablet</button>
-      <button class="pbtn" id="vsTwo">Zu zweit</button>
+    <div class="modes">
+      <button class="mode" id="vsTab"><span class="mIcons"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#ffd23f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#ffd23f"/></svg><b class="vs">gegen</b><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="34" rx="4" fill="#e3262f"/><rect x="14" y="16" width="36" height="22" rx="2" fill="#13254a"/><rect x="26" y="46" width="12" height="6" fill="#e3262f"/><rect x="18" y="52" width="28" height="5" rx="2" fill="#e3262f"/></svg></span><span class="mTitle">Allein gegen den Computer</span></button>
+      <button class="mode" id="vsTwo"><span class="mIcons"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#ffd23f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#ffd23f"/></svg><b class="vs">und</b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#e3262f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#e3262f"/></svg></span><span class="mTitle">Zu zweit</span></button>
     </div>
     <div id="secondBox" style="display:none;width:100%"><h3>Wer spielt mit?</h3><div class="pgrid" id="secondList"></div></div>
     <div class="row"><button class="big" id="bgStartClose">Zurück</button></div>
@@ -724,7 +731,7 @@ function openStart(kind){
 $('goDame').addEventListener('click',()=>{goFull(false);openStart('dame')});
 $('goMuehle').addEventListener('click',()=>{goFull(false);openStart('muehle')});
 $('bgStartClose').addEventListener('click',()=>$('bgStart').classList.remove('on'));
-$('vsTab').addEventListener('click',()=>{$('bgStart').classList.remove('on');newGame(bgKind,{ai:true,names:{1:P().name,2:'Tablet'},ids:{1:st.cur,2:null}})});
+$('vsTab').addEventListener('click',()=>{$('bgStart').classList.remove('on');newGame(bgKind,{ai:true,names:{1:P().name,2:'Computer'},ids:{1:st.cur,2:null}})});
 $('vsTwo').addEventListener('click',()=>{
   const box=$('secondList');box.innerHTML='';
   const others=st.players.filter(p=>p.id!==st.cur);
@@ -748,8 +755,8 @@ hold($('bUndo'),()=>{
 function announce(){
   if(G.over)return;
   const c=G.s.turn,n=playerName(c);
-  if(G.kind==='dame')setTurn(isAI(c)?'Das Tablet überlegt …':`${n} ist dran`,c);
-  else{const ph=G.s.remove?'nimmt einen Stein weg':(G.s.hand[c]>0?`setzt einen Stein (noch ${G.s.hand[c]})`:'zieht');setTurn(isAI(c)?'Das Tablet überlegt …':`${n} ${ph}`,c)}
+  if(G.kind==='dame')setTurn(isAI(c)?'Der Computer überlegt …':`${n} ist dran`,c);
+  else{const ph=G.s.remove?'nimmt einen Stein weg':(G.s.hand[c]>0?`setzt einen Stein (noch ${G.s.hand[c]})`:'zieht');setTurn(isAI(c)?'Der Computer überlegt …':`${n} ${ph}`,c)}
   if(isAI(c)){G.busy=true;setTimeout(aiStep,1100)}
 }
 function finish(winner){
@@ -758,7 +765,7 @@ function finish(winner){
   [1,2].forEach(c=>G.ids[c]&&rec(G.ids[c],G.kind,c===winner));persist();
   const human=!G.ai||winner===1;
   $('endText').textContent=G.ai?(winner===1?'Gewonnen!':'Gut gespielt!'):`${playerName(winner)} gewinnt!`;
-  $('endSub').textContent=G.ai&&winner!==1?'Diesmal war das Tablet vorn. Noch eine Runde?':(G.kind==='dame'?'Prima Partie Dame.':'Prima Partie Mühle.');
+  $('endSub').textContent=G.ai&&winner!==1?'Diesmal war der Computer vorn. Noch eine Runde?':(G.kind==='dame'?'Prima Partie Dame.':'Prima Partie Mühle.');
   $('endWelli').innerHTML=WELLI;setTurn('Spiel zu Ende');
   setTimeout(()=>{$('bgEnd').classList.add('on');if(human){chime();say('Geschafft! Prima!',false,'lob1')}},900);
 }
@@ -894,7 +901,7 @@ function muehleTap(i){
 }
 function afterMuehle(r){
   G.busy=false;draw();
-  if(r==='mill'){chime();setTurn(isAI(G.s.turn)?'Mühle! Das Tablet nimmt einen Stein':`Mühle! ${playerName(G.s.turn)} nimmt einen Stein weg`,G.s.turn);if(isAI(G.s.turn)){G.busy=true;setTimeout(aiStep,1300)}return}
+  if(r==='mill'){chime();setTurn(isAI(G.s.turn)?'Mühle! Der Computer nimmt einen Stein':`Mühle! ${playerName(G.s.turn)} nimmt einen Stein weg`,G.s.turn);if(isAI(G.s.turn)){G.busy=true;setTimeout(aiStep,1300)}return}
   const w=mWinner(G.s);if(w){finish(w);return}announce();
 }
 function muehleAI(){
