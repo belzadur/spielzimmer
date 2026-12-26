@@ -51,7 +51,7 @@ h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;margin:0}
 .theme{background:var(--face);color:#111;border-radius:24px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-size:clamp(24px,3vw,32px);box-shadow:0 7px 0 #9fb3d9}
 .theme:active{transform:translateY(4px);box-shadow:0 3px 0 #9fb3d9}
 .theme svg,.theme img{width:min(120px,24vw);height:min(120px,24vw);object-fit:cover;border-radius:14px}
-.level{font-size:22px;opacity:.85}
+.level{font-size:22px;opacity:.85;text-align:center}
 /* Spiel */
 #game{background:var(--bg)}
 .bar{display:flex;align-items:center;gap:14px;padding:8px 12px;height:80px;flex:none;border-bottom:3px solid #23396b;margin-bottom:14px}
@@ -126,6 +126,8 @@ a.mail{color:var(--acc);font-weight:700;text-decoration:underline;text-underline
 .info p,.info li{font-size:clamp(17px,2vw,20px);line-height:1.55;margin:0}.info ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}.info .set{gap:12px}.info label{font-size:clamp(20px,2.4vw,24px);color:var(--acc)}
 .fbWrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px 0 24px;opacity:.75}
 .fbText{margin:0;font-size:16px;line-height:1.5;text-align:center;max-width:680px;padding:0 16px}
+#newsBody,#rulesBody{display:flex;flex-direction:column;gap:22px}
+.diffBox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.diffBox .seg{justify-content:center}.diffBox .seg button{min-width:92px;padding:10px 12px}.diffBox small{opacity:.75}
 .ver{font-size:13px;opacity:.6;margin-top:14px}
 .fbHint{font-size:14px;opacity:.8;margin-top:-4px}
 .fbHome{background:transparent;border:2px solid #3a5a96;border-radius:14px;padding:12px 22px;font-size:16px;margin-top:6px;color:inherit;background-image:linear-gradient(90deg,rgba(255,210,63,.9) var(--p,0%),transparent 0)}
@@ -181,7 +183,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <button class="game" id="goDame"><div class="miniB" id="miniDame"></div>Dame</button>
     <button class="game" id="goMuehle"><div class="miniB" id="miniMuehle"></div>Mühle</button>
   </div>
-  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="soft" id="homeRules">Spielanleitungen</button><button class="soft" id="homeInfo">Über das Spielzimmer</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
+  <div class="row"><button class="soft" id="fsBtn">Vollbild</button><button class="soft" id="homeScores">Bestenliste</button><button class="soft" id="homeRules">Spielanleitungen</button><button class="soft" id="homeNews">Was ist neu?</button><button class="soft" id="homeInfo">Über das Spielzimmer</button><button class="ib" id="quitBtn" style="height:64px;font-size:20px">Beenden</button></div>
   <div class="fbWrap"><p class="fbText">Das Spielzimmer wird laufend verbessert.<br>Kritik, Lob, Fehler und Änderungswünsche<br>und Vorschläge für neue Spiele sind ausdrücklich erwünscht.</p><p class="fbText">Für ein neues Spiel einfach Namen und Regeln beschreiben,<br>gern mit Foto vom Spielbrett oder der Anleitung.</p><button class="fbHome" id="fbHome" aria-label="Rückmeldung per E-Mail (kurz festhalten)">E-Mail an belzadur@gmail.com</button><small class="fbHint">Zum Öffnen kurz festhalten</small><small class="ver"></small></div>
 </section>
 
@@ -190,6 +192,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
   <button class="gear" data-hold="settings" aria-label="Einstellungen (2 Sekunden drücken)"><span class="ring"></span><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.3 2.9a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.3-2.9a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
   <h2>Memory</h2>
   <div class="level" id="levelInfo"></div>
+  <div class="diffBox"><b>Schwierigkeit</b><div class="seg" data-k="diff"></div><small>Leicht: sehr verschiedene Bilder. Schwer: auch ähnliche Bilder.</small></div>
   <div class="tgrid" id="tgrid"></div>
   <div class="row"><button class="soft" id="toHome">Zurück</button><button class="soft" id="toRules">So wird gespielt</button><button class="soft" id="toScores">Bestenliste</button></div>
 </section>
@@ -232,7 +235,8 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
         <li><b>Spiel wählen:</b> Memory, Dame oder Mühle antippen.</li>
         <li><b>Wer spielt:</b> Oben auf „Es spielt“ tippen und einen Namen eintragen. Dann merkt sich das Spielzimmer Level und Ergebnisse für jeden einzeln.</li>
         <li><b>Gesicherte Knöpfe:</b> Knöpfe wie „Neu starten“ oder „Beenden“ muss man kurz festhalten, bis sie gelb gefüllt sind. So passiert nichts aus Versehen.</li>
-        <li><b>Einstellungen:</b> Das Zahnrad oben rechts 2 Sekunden festhalten. Dort lassen sich Schwierigkeit, Stimme, Spielregeln und eigene Fotos einstellen.</li>
+        <li><b>Einstellungen:</b> Das Zahnrad oben rechts 2 Sekunden festhalten. Dort lassen sich Stimme, Spielregeln und eigene Fotos einstellen.</li>
+        <li><b>Schwierigkeit:</b> Leicht oder schwer wählst du direkt beim Spiel, bevor es losgeht.</li>
         <li><b>Eigene Fotos:</b> Mit Bildern von Familie, Haustieren oder dem eigenen Garten wird Memory ganz persönlich. Die Fotos werden nie hochgeladen. Sie bleiben nur auf deinem Gerät.</li>
         <li><b>Tipp für Tablets:</b> „Vollbild“ antippen, dann stört nichts mehr am Rand. Über das Browser-Menü lässt sich das Spielzimmer auch als Symbol auf den Startbildschirm legen.</li>
       </ul>
@@ -272,6 +276,13 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <small class="ver" style="text-align:center"></small>
   </div>
 </div>
+<div class="panel" id="news">
+  <div class="wrap info">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Was ist neu?</h2><button class="big" id="newsClose1">Zurück</button></div>
+    <div id="newsBody"></div>
+    <div class="row"><button class="big" id="newsClose2">Zurück</button></div>
+  </div>
+</div>
 <div class="panel" id="rules">
   <div class="wrap info">
     <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Spielanleitungen</h2><button class="big" id="rulesClose1">Zurück</button></div>
@@ -303,7 +314,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     <div class="set"><label>Bestenliste</label><div class="row" style="justify-content:flex-start"><button class="soft" id="resetScores">Bestenliste leeren</button></div></div>
     <div class="set"><label>Rückmeldung an den Entwickler</label><div class="row" style="justify-content:flex-start"><a class="soft" id="feedback" href="mailto:belzadur@gmail.com?subject=Spielzimmer%20%E2%80%93%20R%C3%BCckmeldung&body=Was%20gef%C3%A4llt%2C%20was%20st%C3%B6rt%2C%20was%20fehlt%3F%0A%0A%0AVorschlag%20f%C3%BCr%20ein%20neues%20Spiel%20%28wenn%20gew%C3%BCnscht%29%3A%0A-%20Name%20des%20Spiels%3A%0A-%20So%20wird%20es%20gespielt%20%28Regeln%20in%20eigenen%20Worten%29%3A%0A-%20F%C3%BCr%20wie%20viele%20Spieler%3A%0A-%20Gern%20ein%20Foto%20vom%20Spielbrett%2C%20den%20Karten%20oder%20der%20Anleitung%20anh%C3%A4ngen.%0A%0AGer%C3%A4t%20%28z.%20B.%20Tablet%2C%20Handy%2C%20PC%29%3A%0A" style="color:inherit;text-decoration:none;display:inline-flex;align-items:center">E-Mail schreiben</a></div><small>Das Spielzimmer wird laufend verbessert. Kritik, Lob, Fehler, Änderungswünsche und Vorschläge für neue Spiele sind ausdrücklich erwünscht, an <a class="mail" href="mailto:belzadur@gmail.com?subject=Spielzimmer%20%E2%80%93%20R%C3%BCckmeldung&body=Was%20gef%C3%A4llt%2C%20was%20st%C3%B6rt%2C%20was%20fehlt%3F%0A%0A%0AVorschlag%20f%C3%BCr%20ein%20neues%20Spiel%20%28wenn%20gew%C3%BCnscht%29%3A%0A-%20Name%20des%20Spiels%3A%0A-%20So%20wird%20es%20gespielt%20%28Regeln%20in%20eigenen%20Worten%29%3A%0A-%20F%C3%BCr%20wie%20viele%20Spieler%3A%0A-%20Gern%20ein%20Foto%20vom%20Spielbrett%2C%20den%20Karten%20oder%20der%20Anleitung%20anh%C3%A4ngen.%0A%0AGer%C3%A4t%20%28z.%20B.%20Tablet%2C%20Handy%2C%20PC%29%3A%0A">belzadur@gmail.com</a>. Für ein neues Spiel: Name, Regeln in eigenen Worten und für wie viele Spieler, gern mit Foto vom Spielbrett oder der Anleitung. Bei Fehlern: was passiert ist und auf welchem Gerät. Die E-Mail enthält schon eine kleine Vorlage dafür.</small></div>
     <h2 class="grp">Memory</h2>
-    <div class="set"><label>Schwierigkeit</label><div class="seg" data-k="diff"></div><small>Leicht: die Motive sind sehr verschieden (z. B. Erdbeere und Banane). Schwer: auch ähnlichere Motive kommen vor.</small></div>
+    <p class="grpSub">Die Schwierigkeit stellst du direkt auf der Memory-Seite ein.</p>
     <div class="set"><label>Wie oft liegt dasselbe Bild?</label><div class="seg" data-k="copies"></div><small>2: jedes Motiv nur als Paar, alle Paare verschieden. 4 oder 6: dasselbe Motiv liegt mehrfach, jede zweite passende Karte zählt. Das macht große Spielfelder leichter.</small></div>
     <div class="set"><label>Größtes Spielfeld</label><div class="seg" data-k="maxTiles"></div><small>So viele Karten liegen höchstens auf dem Tisch.</small></div>
     <div class="set"><label>Geschaffte Runden bis zum nächsten Spielfeld</label><div class="seg" data-k="upAfter"></div></div>
@@ -318,8 +329,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
     </div>
     <div class="set"><label>Neu anfangen</label><div class="row" style="justify-content:flex-start"><button class="soft" id="resetLevel">Memory des aktuellen Spielers wieder mit 4 Karten</button></div></div>
     <h2 class="grp">Dame und Mühle</h2>
-    <p class="grpSub">Gilt für beide Brettspiele.</p>
-    <div class="set"><label>Stärke des Computers</label><div class="seg" data-k="aiLevel"></div><small>Sanft: der Computer zieht meist zufällig und lässt sich leicht schlagen.</small></div>
+    <p class="grpSub">Gilt für beide Brettspiele. Wie stark der Computer spielt, stellst du vor dem Spiel ein, für Dame und Mühle getrennt.</p>
     <div class="set"><label>Doppeltes Tippen abfangen (Zitterschutz)</label><div class="seg" data-k="tapGuard"></div><small>Weitere Berührungen kurz nach einem Tipp werden ignoriert. Tippen auf ein falsches Feld hebt die Auswahl nie auf.</small></div>
     <div class="set"><label>Letzten Zug zeigen</label><div class="seg" data-k="lastSec"></div><small>Der zuletzt gezogene Stein bekommt einen grün gestrichelten Rahmen. Danach verschwindet er, damit niemand an der Stelle hängen bleibt.</small></div>
     <h2 class="grp">Dame</h2>
@@ -345,6 +355,7 @@ td.n{text-align:right;font-weight:700;color:var(--acc)}
 <div class="panel" id="bgStart">
   <div class="wrap bgsWrap" style="align-items:center;text-align:center">
     <h2 id="bgTitle"></h2>
+    <div class="diffBox"><b>Wie stark spielt der Computer?</b><div class="seg" id="bgLevel" data-k="aiLevel"></div><small>Zu zweit spielt der Computer nicht mit.</small></div>
     <div class="modes">
       <button class="mode" id="vsTab"><span class="mIcons"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#ffd23f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#ffd23f"/></svg><b class="vs">gegen</b><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="34" rx="4" fill="#e3262f"/><rect x="14" y="16" width="36" height="22" rx="2" fill="#13254a"/><rect x="26" y="46" width="12" height="6" fill="#e3262f"/><rect x="18" y="52" width="28" height="5" rx="2" fill="#e3262f"/></svg></span><span class="mTitle">Allein gegen den Computer</span></button>
       <button class="mode" id="vsTwo"><span class="mIcons"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#ffd23f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#ffd23f"/></svg><b class="vs">und</b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="10" fill="#e3262f"/><path d="M12 56c0-12 9-20 20-20s20 8 20 20z" fill="#e3262f"/></svg></span><span class="mTitle">Zu zweit</span></button>
@@ -450,12 +461,25 @@ const TEST=location.pathname.includes('/test/');const BASE=TEST?'../':'';
 const KEY=TEST?'spielzimmer.test.v1':'spielzimmer.v1',PKEY=TEST?'spielzimmer.test.fotos.v1':'spielzimmer.fotos.v1';
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-/* Versionsnummer: bei jeder veröffentlichten Änderung um 1 erhöhen und Datum setzen. */
-const VERSION={nr:40,datum:'21.12.2026'};
-const DEF={aiLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:true,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
+/* Änderungsprotokoll („Was ist neu?“), neueste zuerst: [Version, Datum, [Änderungen in einfachen Worten]].
+   Bei jeder veröffentlichten Änderung oben einen Eintrag ergänzen; die angezeigte Versionsnummer kommt von hier. */
+const CHANGES=[
+  ['41','26.12.2026',['Neu: Diese Seite „Was ist neu?“ zeigt alle Änderungen.','Die Schwierigkeit wählst du jetzt direkt beim Spiel, nicht mehr in den Einstellungen.','Dame und Mühle haben jeweils eine eigene Schwierigkeit.','Behoben: Bei Memory war „Mittel“ genauso leicht wie „Leicht“. Bei Mühle spielte der Computer auf „Mittel“ und „Schwer“ gleich stark.']],
+  ['40','21.12.2026',['Neu: Spielanleitungen für Memory, Dame und Mühle.']],
+  ['39','21.12.2026',['Behoben: Auf schmalen Handys lagen Level und Punkte übereinander.']],
+  ['36 bis 38','21.12.2026',['Neu: Die Versionsnummer steht unten auf der Startseite.','Die Auswahl der Stimmen ist kürzer und zeigt Mann oder Frau an.']],
+  ['20 bis 35','21.12.2026',['Neu: „Über das Spielzimmer“ mit Datenschutzhinweis.','Neu: Rückmeldung und Spielvorschläge per E-Mail.','Dame und Mühle: große Karten für „Allein gegen den Computer“ und „Zu zweit“.','Beim Namen siehst du jetzt, dass du ihn antippen und ändern kannst.','Die Schrift kommt nicht mehr von Google.','Behoben: Die Startseite war auf kleinen Bildschirmen abgeschnitten.']],
+  ['17 bis 19','20.12.2026',['Dame: Einfache Steine dürfen auch rückwärts schlagen. Das lässt sich abschalten.','Neu: Aufrufe der Seite werden anonym gezählt.']],
+  ['12 bis 16','19.12.2026',['Neu: Dame und Mühle, gegen den Computer oder zu zweit.','Neu: Jeder Spieler hat seinen Namen, sein Level und seine Punkte.','Die Einstellungen sind nach Spielen geordnet.','Die Bestenliste lässt sich löschen.','Der letzte Zug wird nur noch kurz angezeigt.']],
+  ['1 bis 11','18.12.2026',['Das Spielzimmer startet mit Memory: vier Karten am Anfang, langsam mehr.','Eine natürliche Männerstimme spricht die Wörter.','Knöpfe im Spiel reagieren erst, wenn man sie festhält.','Der Wellensittich zieht ein.']],
+];
+const VERSION={nr:CHANGES[0][0],datum:CHANGES[0][1]};
+const DEF={aiLevel:'sanft',mLevel:'sanft',lastSec:4,tapGuard:600,dSchlag:true,dBack:true,dLong:true,dHints:true,mJump:true,copies:2,voice:'__thorsten',pitch:1,rate:.85,diff:'leicht',maxTiles:24,upAfter:3,helpSec:20,adapt:true,showSec:2,chime:true,words:true,speak:true,theme:'fruit',gameOpts:{}};
 // Gespeichert werden nur Einstellungen, die vom Standard abweichen; so wirken geänderte Standards auch auf vorhandenen Geräten.
 // Speicherstand v2 (20.12.2026): Standard „Steine schlagen auch rückwärts“ wurde Ja; ältere Stände hatten den alten Standard Nein fest gespeichert.
-const SV=2;const raw=load(KEY,{});if((raw.v||1)<2)delete raw.dBack;
+const SV=3;const raw=load(KEY,{});if((raw.v||1)<2)delete raw.dBack;
+// Dame und Mühle haben seit Version 41 getrennte Stärken; Mühle übernimmt die bisher gemeinsame.
+if((raw.v||1)<3&&raw.aiLevel)raw.mLevel=raw.aiLevel;
 let st=Object.assign({},DEF,raw);
 let photos=load(PKEY,[]);
 const newPlayer=name=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,level:0,wins:0,struggle:0,scores:{},dame:{w:0,l:0},muehle:{w:0,l:0}});
@@ -491,6 +515,7 @@ $('miniCards').innerHTML=[THEMES.fruit.items[0][1],'','',THEMES.fruit.items[0][1
 $('stars').innerHTML=[0,1,2].map(()=>'<svg viewBox="0 0 24 24"><path fill="#ffd23f" d="m12 2 3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>').join('');
 
 function renderThemes(){
+  renderDiff();
   $('levelInfo').textContent=`Level ${P().level+1} · ${tilesNow()} Karten · heute ${todayPts()} Punkte`;
   const order=['fruit','birds','home','numbers','photos'];
   $('tgrid').innerHTML=order.map(k=>{
@@ -568,7 +593,9 @@ function deal(n){
   // Wie oft dasselbe Bild liegt: Einstellung „Gleiche Bilder“ (Standard: nur Paare, also alle Motive verschieden)
   const g=st.copies;
   let k=Math.min(all.length,Math.max(1,Math.ceil(n/g)),n/2);
-  const pool=st.diff==='schwer'?shuffle(all.slice()):(st.theme==='photos'?shuffle(all.slice()):all.slice(0,Math.max(k,Math.min(all.length,k+2))).sort(()=>Math.random()-.5));
+  // Die Motive stehen in THEMES von sehr verschieden bis ähnlich: leicht nimmt nur die ersten, mittel die vordere Hälfte des Rests dazu, schwer alle.
+  const reach={leicht:k+2,mittel:k+Math.max(3,Math.ceil((all.length-k)/2)),schwer:all.length}[st.diff];
+  const pool=shuffle(st.theme==='photos'?all.slice():all.slice(0,Math.min(all.length,reach)));
   const pick=pool.slice(0,k);
   const counts=pick.map(()=>2);let left=n-2*k,i=0;
   while(left>0){counts[i%k]+=2;left-=2;i++}
@@ -663,6 +690,9 @@ function renderScores(){
   h+='<h3>Dame und Mühle</h3>'+(bg.length?`<table><thead><tr><th>Name</th><th style="text-align:right">Dame gewonnen</th><th style="text-align:right">Mühle gewonnen</th></tr></thead><tbody>${bg.sort((a,b)=>(b.dame.w+b.muehle.w)-(a.dame.w+a.muehle.w)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${p.dame.w}</td><td class="n">${p.muehle.w}</td></tr>`).join('')}</tbody></table>`:'<p>Noch keine Partien.</p>');
   $('scoreList').innerHTML=h;
 }
+$('newsBody').innerHTML=CHANGES.map(([nr,d,list])=>`<div class="set"><label>${d}</label><small>Version ${nr}</small><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('homeNews').addEventListener('click',()=>{$('news').scrollTop=0;$('news').classList.add('on')});
+['newsClose1','newsClose2'].forEach(id=>$(id).addEventListener('click',()=>$('news').classList.remove('on')));
 document.querySelectorAll('.ver').forEach(e=>e.textContent=`Version ${VERSION.nr} vom ${VERSION.datum}`+(TEST?' (Testversion)':''));
 $('homeInfo').addEventListener('click',()=>{$('info').scrollTop=0;$('info').classList.add('on')});
 ['infoClose1','infoClose2'].forEach(id=>$(id).addEventListener('click',()=>$('info').classList.remove('on')));
@@ -681,7 +711,7 @@ document.querySelectorAll('[data-hold]').forEach(g=>{
 });
 const OPTS={
   copies:[[2,'2 (nur Paare)'],[4,'4'],[6,'6']],
-  aiLevel:[['sanft','Sanft'],['normal','Normal'],['stark','Stark']],
+  aiLevel:[['sanft','Leicht'],['normal','Mittel'],['stark','Schwer']],mLevel:[['sanft','Leicht'],['normal','Mittel'],['stark','Schwer']],
   tapGuard:[[0,'Aus'],[400,'Kurz'],[600,'Mittel'],[1000,'Lang']],
   dSchlag:[[true,'An'],[false,'Aus']],dBack:[[true,'Ja'],[false,'Nein']],dLong:[[true,'An'],[false,'Aus']],dHints:[[true,'An'],[false,'Aus']],mJump:[[true,'An'],[false,'Aus']],lastSec:[[2,'2 Sek.'],[4,'4 Sek.'],[8,'8 Sek.'],[0,'Bleibt stehen']],
   diff:[['leicht','Leicht'],['mittel','Mittel'],['schwer','Schwer']],
@@ -694,6 +724,8 @@ const OPTS={
   pitch:[[.7,'Sehr tief'],[.85,'Tief'],[1,'Normal'],[1.15,'Hell']],
   rate:[[.7,'Langsam'],[.85,'Ruhig'],[1,'Normal']]
 };
+function renderDiff(){document.querySelectorAll('.diffBox .seg').forEach(s=>{const k=s.dataset.k;s.innerHTML=OPTS[k].map(([v,l],i)=>`<button data-i="${i}" class="${st[k]===v?'sel':''}" aria-pressed="${st[k]===v}">${l}</button>`).join('')})}
+document.querySelectorAll('.diffBox').forEach(d=>d.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentElement.dataset.k;st[k]=OPTS[k][+b.dataset.i][0];persist();renderDiff()}));
 function renderSettings(){
   renderVoices();
   document.querySelectorAll('#settings .seg[data-k]').forEach(s=>{const k=s.dataset.k;s.innerHTML=OPTS[k].map(([v,l],i)=>`<button data-i="${i}" class="${st[k]===v?'sel':''}">${l}</button>`).join('')});
@@ -762,7 +794,7 @@ function isAI(c){return G.ai&&c===2}
 
 let bgKind='dame';
 function openStart(kind){
-  bgKind=kind;$('bgTitle').textContent=kind==='dame'?'Dame':'Mühle';$('secondBox').style.display='none';$('bgStart').classList.add('on');
+  bgKind=kind;$('bgTitle').textContent=kind==='dame'?'Dame':'Mühle';$('secondBox').style.display='none';$('bgLevel').dataset.k=kind==='dame'?'aiLevel':'mLevel';renderDiff();$('bgStart').classList.add('on');
 }
 $('goDame').addEventListener('click',()=>{goFull(false);openStart('dame')});
 $('goMuehle').addEventListener('click',()=>{goFull(false);openStart('muehle')});
@@ -965,17 +997,28 @@ function afterMuehle(r){
   if(r==='mill'){chime();setTurn(isAI(G.s.turn)?'Mühle! Der Computer nimmt einen Stein':`Mühle! ${playerName(G.s.turn)} nimmt einen Stein weg`,G.s.turn);if(isAI(G.s.turn)){G.busy=true;setTimeout(aiStep,1300)}return}
   const w=mWinner(G.s);if(w){finish(w);return}announce();
 }
+// Bewertung einer Mühle-Stellung für Farbe c: offene Zweier (dritter Punkt frei) und Bewegungsfreiheit
+function mEval(t,c){
+  const o=3-c;
+  const twos=k=>MILLS.filter(m=>m.filter(i=>t.b[i]===k).length===2&&m.some(i=>!t.b[i])).length;
+  const room=k=>t.b.reduce((n,v,i)=>v===k?n+MADJ[i].filter(j=>!t.b[j]).length:n,0);
+  return 3*(twos(c)-twos(o))+.5*(room(c)-room(o));
+}
 function muehleAI(){
   const s=G.s,c=s.turn,o=3-c;
   if(s.remove){const rm=mRemovable(s);let pick=rm[Math.floor(Math.random()*rm.length)];
-    if(st.aiLevel!=='sanft'){const threat=rm.find(i=>MILLS.some(m=>m.includes(i)&&m.filter(j=>s.b[j]===o).length===2&&m.some(j=>!s.b[j])));if(threat!=null)pick=threat}
+    if(st.mLevel!=='sanft'){const threat=rm.find(i=>MILLS.some(m=>m.includes(i)&&m.filter(j=>s.b[j]===o).length===2&&m.some(j=>!s.b[j])));if(threat!=null)pick=threat}
     G.last={to:pick,removed:true};draw();setTimeout(()=>{pushHist();mRemove(s,pick);afterMuehle()},800);return}
   const mv=mMoves(s,c);if(!mv.length){finish(o);return}
   const closes=m=>{const t=JSON.parse(JSON.stringify(s));return mApply(t,m)==='mill'};
   const oppCan=t=>{const tt=JSON.parse(JSON.stringify(t));tt.turn=o;tt.remove=false;return mMoves(tt,o).some(m=>{const u=JSON.parse(JSON.stringify(tt));return mApply(u,m)==='mill'})};
   let m=null;const r=Math.random();
-  if(st.aiLevel==='sanft'){if(r<.4)m=mv.find(closes)}else{m=mv.find(closes)}
-  if(!m&&st.aiLevel!=='sanft'){const safe=mv.filter(x=>{const t=JSON.parse(JSON.stringify(s));mApply(t,x);return !oppCan(t)});if(safe.length)m=safe[Math.floor(Math.random()*safe.length)]}
+  if(st.mLevel==='sanft'){if(r<.4)m=mv.find(closes)}else{m=mv.find(closes)}
+  // Mittel übersieht jede zweite Drohung; Schwer wehrt immer ab und wählt den aussichtsreichsten Zug.
+  if(!m&&(st.mLevel==='stark'||st.mLevel==='normal'&&r<.5)){
+    const after=x=>{const t=JSON.parse(JSON.stringify(s));mApply(t,x);return t};
+    const safe=mv.filter(x=>!oppCan(after(x)));const pool=safe.length?safe:mv;
+    m=st.mLevel==='stark'?pool.map(x=>({x,v:mEval(after(x),c)+Math.random()*.5})).sort((a,b)=>b.v-a.v)[0].x:pool[Math.floor(Math.random()*pool.length)]}
   if(!m)m=mv[Math.floor(Math.random()*mv.length)];
   if(m.from!=null){G.sel=m.from;draw()}
   setTimeout(()=>{pushHist();G.last={from:m.from,to:m.to};G.sel=null;const res=mApply(s,m);afterMuehle(res)},900);
